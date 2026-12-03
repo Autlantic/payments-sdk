@@ -91,7 +91,9 @@ final class Checkout_Errors
         return str_contains($msg, 'billing account')
             || str_contains($msg, 'payout')
             || str_contains($msg, 'api key')
-            || str_contains($msg, 'webhook');
+            || str_contains($msg, 'webhook')
+            || str_contains($msg, 'at most')
+            || str_contains($msg, 'maximum');
     }
 
     public static function maybe_admin_notice(): void

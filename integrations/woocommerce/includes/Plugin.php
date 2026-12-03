@@ -26,8 +26,14 @@ final class Plugin
         add_action('rest_api_init', [Webhook_Controller::class, 'register_routes']);
         add_action('before_woocommerce_init', [$this, 'declare_compatibility']);
 
+        // WooCommerce 10+ may fire woocommerce_blocks_loaded before plugins_loaded
+        // priority 20 (when this init runs). Register immediately if the action already ran.
         if (class_exists(\Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType::class)) {
-            add_action('woocommerce_blocks_loaded', [$this, 'register_blocks']);
+            if (did_action('woocommerce_blocks_loaded')) {
+                $this->register_blocks();
+            } else {
+                add_action('woocommerce_blocks_loaded', [$this, 'register_blocks']);
+            }
         }
 
         Subscriptions::init();

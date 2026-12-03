@@ -170,6 +170,18 @@ final class Gateway extends \WC_Payment_Gateway
         ];
     }
 
+    /**
+     * Absolute plugin ceiling (matches hosted KYC-approved max).
+     * Hosted API still rejects over 500 USDC until KYC is approved.
+     * Filter: autlantic_wc_max_amount_usdc
+     */
+    public static function max_amount_usdc(): float
+    {
+        $max = (float) apply_filters('autlantic_wc_max_amount_usdc', 50000.0);
+
+        return $max > 0 ? $max : 50000.0;
+    }
+
     public function is_available(): bool
     {
         if (!parent::is_available()) {
@@ -186,6 +198,14 @@ final class Gateway extends \WC_Payment_Gateway
 
         $currency = strtoupper(get_woocommerce_currency());
         if (!in_array($currency, ['USD', 'USDC'], true)) {
+            return false;
+        }
+
+        $total = 0.0;
+        if (function_exists('WC') && WC()->cart) {
+            $total = (float) WC()->cart->get_total('edit');
+        }
+        if ($total > self::max_amount_usdc()) {
             return false;
         }
 
@@ -320,16 +340,18 @@ final class Gateway extends \WC_Payment_Gateway
             ];
         }
 
-        $billing = Client_Factory::from_gateway($this, 'checkout');
-
-        if ($existing_link_id !== '') {
-            try {
-                $billing->disablePaymentLink($existing_link_id);
-                $this->log(sprintf('Disabled previous payment link %s', $existing_link_id));
-            } catch (AutlanticBillingException $e) {
-                $this->log('disablePaymentLink: ' . $e->getMessage());
-            }
+        if ($amount > self::max_amount_usdc()) {
+            throw new AutlanticBillingException(
+                sprintf(
+                    'Order total %.2f USDC is above the Autlantic maximum of %.0f USDC for this store.',
+                    $amount,
+                    self::max_amount_usdc(),
+                ),
+                'validation',
+            );
         }
+
+        $billing = Client_Factory::from_gateway($this, 'checkout');
 
         $merchant_ref_prefix = 'woo_' . $order->get_id();
         $success_url = $this->get_return_url($order);
@@ -355,6 +377,8 @@ final class Gateway extends \WC_Payment_Gateway
             $body['payoutAddressEvm'] = $payout;
         }
 
+        // Create the new link first. Only disable the previous link after success so a
+        // failed create (e.g. amount cap) does not leave the order on a disabled link.
         $created = $billing->createPaymentLink($body);
         $payment_link = is_array($created['paymentLink'] ?? null) ? $created['paymentLink'] : [];
         $url = (string) ($created['url'] ?? '');
@@ -365,6 +389,15 @@ final class Gateway extends \WC_Payment_Gateway
                 'Payment link response missing url or id',
                 'api_error',
             );
+        }
+
+        if ($existing_link_id !== '' && $existing_link_id !== $link_id) {
+            try {
+                $billing->disablePaymentLink($existing_link_id);
+                $this->log(sprintf('Disabled previous payment link %s', $existing_link_id));
+            } catch (AutlanticBillingException $e) {
+                $this->log('disablePaymentLink: ' . $e->getMessage());
+            }
         }
 
         Order_Meta::set($order, Order_Meta::PAYMENT_LINK_ID, $link_id);

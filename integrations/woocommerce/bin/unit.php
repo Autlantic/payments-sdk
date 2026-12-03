@@ -115,6 +115,27 @@ expect(Subscriptions::map_billing_period('year', 2) === null, 'reject every 2 ye
 expect(Subscriptions::map_billing_period('month', 13) === null, 'reject month interval 13');
 expect(Subscriptions::map_billing_period('day', 1) === null, 'reject day period');
 
+// 1.1.7 source guards (no WordPress bootstrap)
+$pluginPhp = file_get_contents($root . '/includes/Plugin.php');
+expect(
+    is_string($pluginPhp) && str_contains($pluginPhp, "did_action('woocommerce_blocks_loaded')"),
+    'blocks register when woocommerce_blocks_loaded already fired',
+);
+$gatewayPhp = file_get_contents($root . '/includes/Gateway.php');
+expect(
+    is_string($gatewayPhp) && str_contains($gatewayPhp, 'Create the new link first'),
+    'create payment link before disable previous',
+);
+expect(
+    is_string($gatewayPhp) && str_contains($gatewayPhp, 'max_amount_usdc'),
+    'gateway exposes max_amount_usdc ceiling',
+);
+$mainPhp = file_get_contents($root . '/autlantic-billing.php');
+expect(
+    is_string($mainPhp) && str_contains($mainPhp, "Version:           1.1.7"),
+    'plugin version 1.1.7',
+);
+
 if ($failed > 0) {
     fwrite(STDERR, "$failed assertion(s) failed\n");
     exit(1);
