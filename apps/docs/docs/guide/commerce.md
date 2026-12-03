@@ -4,7 +4,7 @@ Official store plugins for **USDC on Base** via the hosted Autlantic Billing API
 
 | Platform | Status | Install | Source |
 |----------|--------|---------|--------|
-| **WooCommerce** | Available (**1.1.6**) | [WordPress.org](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) · [GitHub release zip](https://github.com/Autlantic/woocommerce-autlantic/releases) | [`integrations/woocommerce`](https://github.com/Autlantic/payments-sdk/tree/main/integrations/woocommerce) · mirror [woocommerce-autlantic](https://github.com/Autlantic/woocommerce-autlantic) |
+| **WooCommerce** | Available (**1.1.7**) | [WordPress.org](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) · [GitHub release zip](https://github.com/Autlantic/woocommerce-autlantic/releases) | [`integrations/woocommerce`](https://github.com/Autlantic/payments-sdk/tree/main/integrations/woocommerce) · mirror [woocommerce-autlantic](https://github.com/Autlantic/woocommerce-autlantic) |
 | **Magento 2** | Available (**1.1.2**) | Packagist [`autlantic/module-billing`](https://packagist.org/packages/autlantic/module-billing) | [`integrations/magento`](https://github.com/Autlantic/payments-sdk/tree/main/integrations/magento) · mirror [magento-autlantic](https://github.com/Autlantic/magento-autlantic) |
 | **Shopify** | Checkout **blocked (external)** on Payments Partner; custom wiring available | See [Shopify](#shopify) below | [`integrations/shopify`](https://github.com/Autlantic/payments-sdk/tree/main/integrations/shopify) · mirror [shopify-autlantic](https://github.com/Autlantic/shopify-autlantic) |
 
@@ -21,7 +21,7 @@ One-time payments support `POST /v1/payments/:id/refund` (ledger + `payment.refu
 
 ## WooCommerce
 
-Plugin slug: [`autlantic-billing-for-woocommerce`](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) **1.1.6**. Install from WordPress.org (Plugins → Add New → search Autlantic), or upload the vendored zip from [GitHub releases](https://github.com/Autlantic/woocommerce-autlantic/releases).
+Plugin slug: [`autlantic-billing-for-woocommerce`](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) **1.1.7**. Install from WordPress.org (Plugins → Add New → search Autlantic), or upload the vendored zip from [GitHub releases](https://github.com/Autlantic/woocommerce-autlantic/releases).
 
 1. WooCommerce → Settings → Payments → **Autlantic Billing**
 2. Paste API key and webhook signing secret

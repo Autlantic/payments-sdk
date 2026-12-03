@@ -51,9 +51,9 @@ Source of truth: `integrations/woocommerce`. Distribution mirror: **https://gith
 ```bash
 # bump Version in integrations/woocommerce/autlantic-billing.php and readme.txt Stable tag
 bash integrations/woocommerce/bin/package.sh
-git tag -a integrations/woocommerce/v1.1.6 -m "autlantic-billing 1.1.6"
-git push origin integrations/woocommerce/v1.1.6
-# then SVN: update plugins.svn.wordpress.org/.../trunk from the zip, svn cp trunk tags/1.1.6
+git tag -a integrations/woocommerce/v1.1.7 -m "autlantic-billing 1.1.7"
+git push origin integrations/woocommerce/v1.1.7
+# then SVN: update plugins.svn.wordpress.org/.../trunk from the zip, svn cp trunk tags/1.1.7
 ```
 
 ## Magento 2 module

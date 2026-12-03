@@ -1,5 +1,9 @@
 # Changelog
 
+## Docs - Woo 1.1.7 on WordPress.org + GitHub
+
+- WooCommerce **1.1.7**: Blocks registration race, create-before-disable payment links, absolute USDC ceiling UX (hosted API raises ceiling after KYC approval)
+
 ## Mobile Checkout 0.1.1 - URL validation
 
 - iOS SPM tag `sdks/ios/v0.1.1`: reject empty return schemes and non-http(s)/sandbox checkout URLs
