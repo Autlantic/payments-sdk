@@ -1,6 +1,6 @@
 {
   "name": "@autlantic/chain-evm",
-  "version": "0.2.20",
+  "version": "0.2.21",
   "description": "Base + USDC/EURC helpers for Autlantic recurring billing",
   "license": "MIT",
   "repository": {

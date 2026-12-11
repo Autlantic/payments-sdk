@@ -1,6 +1,6 @@
 {
   "name": "@autlantic/billing-engine",
-  "version": "0.3.29",
+  "version": "0.3.30",
   "description": "Subscription, invoice, and payment-link engine for Autlantic USDC/EURC billing on Base",
   "license": "MIT",
   "repository": {

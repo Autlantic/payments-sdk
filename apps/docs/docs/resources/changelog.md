@@ -7,14 +7,15 @@ Per-plan USDC **or** EURC settlement on Base. Checkout follows the plan/price to
 | Package | Version |
 |---------|---------|
 | `@autlantic/payments-recurring-core` | **0.2.15** |
-| `@autlantic/chain-evm` | **0.2.20** |
-| `@autlantic/billing-engine` | **0.3.29** |
-| `@autlantic/payments-recurring` | **0.3.25** |
+| `@autlantic/chain-evm` | **0.2.21** |
+| `@autlantic/billing-engine` | **0.3.30** |
+| `@autlantic/payments-recurring` | **0.3.26** |
 
 - `settlementToken: "USDC" \| "EURC"` on catalog prices, subscriptions, invoices, payments, payment links (default USDC)
 - Circle EURC addresses on Base + Base Sepolia via `tokenAddressFor`
 - Checkout session view adds `settlementToken` + `tokenAddress` (`usdcAddress` remains the ERC-20 to approve/transfer for back-compat)
 - Hosted API + vault routing land in billing-hosting after these pins
+- **0.2.21 / 0.3.30 / 0.3.26:** republish past stuck npm-staged `chain-evm@0.2.20` (E409). Prefer these over 0.2.20 / 0.3.29 / 0.3.25.
 
 ## Docs - Woo 1.1.7 on WordPress.org + GitHub
 
