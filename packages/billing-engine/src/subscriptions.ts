@@ -9,6 +9,7 @@ import {
   assertValidIntervalCount,
   normalizeIntervalCount,
   normalizeEvmAddress,
+  parseSettlementToken,
   type BillingWebhookEvent,
   type CreateSubscriptionInput,
   type RecurringCustomer,
@@ -27,6 +28,7 @@ export function createSubscription(
   const walletAddress = normalizeEvmAddress(input.walletAddress);
   const payoutAddressEvm = normalizeEvmAddress(input.payoutAddressEvm);
   const vaultAddress = normalizeEvmAddress(input.vaultAddress);
+  const settlementToken = parseSettlementToken(input.settlementToken);
 
   const now = new Date();
   const customerId = newId("cus");
@@ -77,6 +79,7 @@ export function createSubscription(
     payoutAddressEvm,
     walletAddress,
     amountUsdc: input.amountUsdc,
+    settlementToken,
     interval: input.interval,
     intervalCount,
     chainId: input.chainId,
@@ -97,6 +100,7 @@ export function createSubscription(
     merchantId: input.merchantId,
     status: "open",
     amountUsdc: input.amountUsdc,
+    settlementToken,
     dueAt: onTrial ? trialEnd : now,
     attemptCount: 0,
     mode: input.mode,
@@ -190,6 +194,7 @@ function ensureTrialConversionInvoice(
     merchantId: subscription.merchantId,
     status: "open",
     amountUsdc: subscription.amountUsdc,
+    settlementToken: subscription.settlementToken,
     dueAt: subscription.currentPeriodEnd,
     attemptCount: 0,
     mode: subscription.mode,
@@ -459,6 +464,7 @@ export function createRenewalInvoice(
     merchantId: subscription.merchantId,
     status: "open",
     amountUsdc: subscription.amountUsdc,
+    settlementToken: subscription.settlementToken,
     dueAt: subscription.currentPeriodEnd,
     attemptCount: 0,
     mode: subscription.mode,

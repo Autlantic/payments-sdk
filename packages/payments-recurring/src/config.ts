@@ -29,6 +29,8 @@ export type BillingCatalogPrice = {
   id: string;
   productId: string;
   amountUsdc: number;
+  /** On-chain settlement asset. Missing on legacy rows → USDC. */
+  settlementToken?: "USDC" | "EURC";
   interval: BillingCatalogPriceInterval;
   /** Billing steps per period (default 1). week/month: 1–12. */
   intervalCount?: number;
@@ -52,6 +54,7 @@ export type CreateCatalogProductRequest = {
   metadata?: Record<string, string>;
   price?: {
     amountUsdc: number;
+    settlementToken?: "USDC" | "EURC";
     interval: BillingCatalogPriceInterval;
     intervalCount?: number;
     trialDays?: number;
@@ -68,6 +71,7 @@ export type UpdateCatalogProductRequest = {
 
 export type CreateCatalogPriceRequest = {
   amountUsdc: number;
+  settlementToken?: "USDC" | "EURC";
   interval: BillingCatalogPriceInterval;
   intervalCount?: number;
   trialDays?: number;
@@ -132,6 +136,11 @@ export type CreateSubscriptionRequest = {
   customerWallet: string;
   payoutAddressEvm: string;
   amountUsdc?: number;
+  /**
+   * Ad-hoc / sandbox only when priceId is omitted. Hosted mode takes settlement
+   * from the catalog price. Defaults to USDC.
+   */
+  settlementToken?: "USDC" | "EURC";
   interval?: "month" | "year" | "week" | "five_minute";
   /** Billing steps per period (e.g. 3 with month = quarterly). Default 1. */
   intervalCount?: number;
@@ -165,6 +174,8 @@ export type CreatePaymentRequest = {
   customerWallet: string;
   payoutAddressEvm: string;
   amountUsdc?: number;
+  /** Ad-hoc / sandbox only when priceId is omitted. Defaults to USDC. */
+  settlementToken?: "USDC" | "EURC";
   /** Portal catalog price id with interval "once". */
   priceId?: string;
   /**
@@ -189,6 +200,8 @@ export type CreatePaymentLinkRequest = {
   merchantRefPrefix?: string;
   payoutAddressEvm: string;
   amountUsdc?: number;
+  /** Ad-hoc / sandbox only when priceId is omitted. Defaults to USDC. */
+  settlementToken?: "USDC" | "EURC";
   priceId?: string;
   description?: string;
   /** null / omit = unlimited opens */

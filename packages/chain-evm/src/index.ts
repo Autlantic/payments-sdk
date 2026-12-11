@@ -1,7 +1,10 @@
 export {
   USDC_DECIMALS,
+  STABLECOIN_DECIMALS,
   USDC_BASE_MAINNET,
   USDC_BASE_SEPOLIA,
+  EURC_BASE_MAINNET,
+  EURC_BASE_SEPOLIA,
   VAULT_PLACEHOLDER_BASE_SEPOLIA,
   CHAIN_BASE_MAINNET,
   CHAIN_BASE_SEPOLIA,
@@ -9,8 +12,11 @@ export {
   chainConfigFor,
   defaultSandboxChainId,
   chainIdForBillingMode,
+  tokenAddressFor,
   usdcToMicro,
+  stablecoinToMicro,
   microToUsdc,
+  microToStablecoin,
   encodeApproveCalldata,
   type ChainConfig,
 } from "./constants";

@@ -1,4 +1,5 @@
 export * from "./types";
+export * from "./settlement";
 export * from "./intervals";
 export * from "./plan-interval-map";
 export * from "./retry-policy";

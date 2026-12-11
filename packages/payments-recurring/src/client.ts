@@ -186,6 +186,7 @@ export class AutlanticBilling {
         walletAddress: input.customerWallet,
         payoutAddressEvm: input.payoutAddressEvm,
         amountUsdc: input.amountUsdc,
+        settlementToken: input.settlementToken,
         interval: input.interval,
         intervalCount: input.intervalCount,
         chainId: defaultSandboxChainId(),
@@ -197,6 +198,7 @@ export class AutlanticBilling {
       this.logger.debug("sandbox.createSubscription", {
         subscriptionId: result.subscription.id,
         amountUsdc: input.amountUsdc,
+        settlementToken: result.subscription.settlementToken ?? "USDC",
         interval: input.interval,
         intervalCount: input.intervalCount ?? 1,
       });
@@ -234,6 +236,7 @@ export class AutlanticBilling {
         customerWallet: input.customerWallet,
         payoutAddressEvm: input.payoutAddressEvm,
         amountUsdc: input.amountUsdc,
+        settlementToken: input.settlementToken,
         chainId: defaultSandboxChainId(),
         priceId: input.priceId,
         metadata: Object.keys(metadata).length ? metadata : undefined,
@@ -241,6 +244,7 @@ export class AutlanticBilling {
       this.logger.debug("sandbox.createPayment", {
         paymentId: result.payment.id,
         amountUsdc: input.amountUsdc,
+        settlementToken: result.payment.settlementToken ?? "USDC",
       });
       return {
         ...result,
@@ -275,6 +279,7 @@ export class AutlanticBilling {
         merchantRefPrefix: input.merchantRefPrefix?.trim() || "link",
         payoutAddressEvm: input.payoutAddressEvm,
         amountUsdc: input.amountUsdc,
+        settlementToken: input.settlementToken,
         chainId: defaultSandboxChainId(),
         priceId: input.priceId,
         description: input.description,
@@ -285,6 +290,7 @@ export class AutlanticBilling {
       this.logger.debug("sandbox.createPaymentLink", {
         paymentLinkId: paymentLink.id,
         amountUsdc: input.amountUsdc,
+        settlementToken: paymentLink.settlementToken ?? "USDC",
       });
       return {
         paymentLink,

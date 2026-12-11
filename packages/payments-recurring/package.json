@@ -1,7 +1,7 @@
 {
   "name": "@autlantic/payments-recurring",
-  "version": "0.3.24",
-  "description": "Autlantic Billing SDK. Non-custodial USDC subscriptions, one-time payments, and payment links on Base",
+  "version": "0.3.25",
+  "description": "Autlantic Billing SDK. Non-custodial USDC/EURC subscriptions, one-time payments, and payment links on Base",
   "license": "MIT",
   "repository": {
     "type": "git",

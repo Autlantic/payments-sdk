@@ -1,5 +1,21 @@
 # Changelog
 
+## Node SDK - EURC settlement token (Base)
+
+Per-plan USDC **or** EURC settlement on Base. Checkout follows the plan/price token (no FX, no “pay with either”).
+
+| Package | Version |
+|---------|---------|
+| `@autlantic/payments-recurring-core` | **0.2.15** |
+| `@autlantic/chain-evm` | **0.2.20** |
+| `@autlantic/billing-engine` | **0.3.29** |
+| `@autlantic/payments-recurring` | **0.3.25** |
+
+- `settlementToken: "USDC" \| "EURC"` on catalog prices, subscriptions, invoices, payments, payment links (default USDC)
+- Circle EURC addresses on Base + Base Sepolia via `tokenAddressFor`
+- Checkout session view adds `settlementToken` + `tokenAddress` (`usdcAddress` remains the ERC-20 to approve/transfer for back-compat)
+- Hosted API + vault routing land in billing-hosting after these pins
+
 ## Docs - Woo 1.1.7 on WordPress.org + GitHub
 
 - WooCommerce **1.1.7**: Blocks registration race, create-before-disable payment links, absolute USDC ceiling UX (hosted API raises ceiling after KYC approval)

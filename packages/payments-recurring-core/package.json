@@ -1,7 +1,7 @@
 {
   "name": "@autlantic/payments-recurring-core",
-  "version": "0.2.14",
-  "description": "Types and billing rules for Autlantic recurring USDC payments",
+  "version": "0.2.15",
+  "description": "Types and billing rules for Autlantic recurring USDC/EURC payments",
   "license": "MIT",
   "repository": {
     "type": "git",

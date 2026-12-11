@@ -1,10 +1,15 @@
 import {
   chainConfigFor,
   encodeApproveCalldata,
+  tokenAddressFor,
   usdcToMicro,
   type ChainConfig,
 } from "./constants";
-import type { BillingChainId } from "@autlantic/payments-recurring-core";
+import type {
+  BillingChainId,
+  SettlementToken,
+} from "@autlantic/payments-recurring-core";
+import { normalizeSettlementToken } from "@autlantic/payments-recurring-core";
 
 export type RelayerChargeIntent = {
   chainId: BillingChainId;
@@ -65,12 +70,17 @@ export function buildApproveTransaction(input: {
   chainId: BillingChainId;
   vaultAddress: string;
   allowanceCapUsdc: number;
-}): { to: string; data: string; chain: ChainConfig } {
+  /** Defaults to USDC. */
+  settlementToken?: SettlementToken | string | null;
+}): { to: string; data: string; chain: ChainConfig; settlementToken: SettlementToken } {
   const chain = chainConfigFor(input.chainId);
+  const settlementToken = normalizeSettlementToken(input.settlementToken);
+  const tokenAddress = tokenAddressFor(input.chainId, settlementToken);
   return {
-    to: chain.usdcAddress,
+    to: tokenAddress,
     data: encodeApproveCalldata(input.vaultAddress, usdcToMicro(input.allowanceCapUsdc)),
     chain,
+    settlementToken,
   };
 }
 

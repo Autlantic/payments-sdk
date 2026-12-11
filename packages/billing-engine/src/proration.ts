@@ -136,6 +136,7 @@ export function changeSubscriptionPlan(
       merchantId: updated.subscription.merchantId,
       status: "open",
       amountUsdc: proration.amountDueUsdc,
+      settlementToken: updated.subscription.settlementToken,
       dueAt: now,
       attemptCount: 0,
       nextAttemptAt: now,

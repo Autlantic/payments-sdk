@@ -1,6 +1,12 @@
 import type { BillingWebhookEvent, RecurringSubscription, RecurringMandate } from "@autlantic/payments-recurring-core";
-import { buildApproveTransaction, buildSubscribeTransaction, chainConfigFor, planRefBytes32 } from "@autlantic/chain-evm";
-import { intervalPeriodSeconds } from "@autlantic/payments-recurring-core";
+import { normalizeSettlementToken, intervalPeriodSeconds } from "@autlantic/payments-recurring-core";
+import {
+  buildApproveTransaction,
+  buildSubscribeTransaction,
+  chainConfigFor,
+  planRefBytes32,
+  tokenAddressFor,
+} from "@autlantic/chain-evm";
 import { attemptInvoiceCharge } from "./charge";
 import { completeMandate } from "./subscriptions";
 import type { BillingStore, ChargeInvoiceResult, SandboxChargeMode } from "./types";
@@ -71,7 +77,11 @@ export type CheckoutSessionView = {
   intervalCount?: number;
   chainId: number;
   network: string;
+  /** Settlement ERC-20 (USDC or EURC). Kept as usdcAddress for checkout UI back-compat. */
   usdcAddress: string;
+  settlementToken: "USDC" | "EURC";
+  /** Same as usdcAddress; explicit name for new clients. */
+  tokenAddress: string;
   vaultAddress: string;
   merchantPayout: string;
   customerWallet: string;
@@ -109,10 +119,13 @@ export function buildCheckoutSessionView(
   if (!mandate) return null;
 
   const chain = chainConfigFor(subscription.chainId);
+  const settlementToken = normalizeSettlementToken(subscription.settlementToken);
+  const tokenAddress = tokenAddressFor(subscription.chainId, settlementToken);
   const approve = buildApproveTransaction({
     chainId: subscription.chainId,
     vaultAddress: input.vaultAddress,
     allowanceCapUsdc: mandate.allowanceCapUsdc,
+    settlementToken,
   });
 
   const planRef = planRefBytes32(subscription.planId ?? subscription.id);
@@ -153,7 +166,9 @@ export function buildCheckoutSessionView(
     intervalCount: subscription.intervalCount ?? 1,
     chainId: subscription.chainId,
     network: chain.name,
-    usdcAddress: chain.usdcAddress,
+    usdcAddress: tokenAddress,
+    settlementToken,
+    tokenAddress,
     vaultAddress: mandate.spenderAddress,
     merchantPayout: subscription.payoutAddressEvm,
     customerWallet: subscription.walletAddress,

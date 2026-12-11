@@ -137,6 +137,7 @@ function ensureOpenInvoice(
     merchantId: subscription.merchantId,
     status: "open",
     amountUsdc: subscription.amountUsdc,
+    settlementToken: subscription.settlementToken,
     dueAt: now,
     attemptCount: 0,
     mode: subscription.mode,

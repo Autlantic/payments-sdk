@@ -1,7 +1,9 @@
 import {
   assertPositiveAmountUsdc,
   normalizeEvmAddress,
+  parseSettlementToken,
   type BillingChainId,
+  type SettlementToken,
 } from "@autlantic/payments-recurring-core";
 import { newId } from "./id";
 import {
@@ -20,6 +22,7 @@ export type PaymentLink = {
   merchantRefPrefix: string;
   payoutAddressEvm: string;
   amountUsdc: number;
+  settlementToken?: SettlementToken;
   status: PaymentLinkStatus;
   priceId?: string;
   productName?: string;
@@ -40,6 +43,7 @@ export type CreatePaymentLinkInput = {
   merchantRefPrefix: string;
   payoutAddressEvm: string;
   amountUsdc: number;
+  settlementToken?: SettlementToken;
   chainId: BillingChainId;
   priceId?: string;
   productName?: string;
@@ -99,6 +103,7 @@ export function createPaymentLink(
     merchantRefPrefix: prefix,
     payoutAddressEvm: normalizeEvmAddress(input.payoutAddressEvm),
     amountUsdc: input.amountUsdc,
+    settlementToken: parseSettlementToken(input.settlementToken),
     status: "active",
     priceId: input.priceId,
     productName: input.productName,
@@ -235,6 +240,7 @@ export function openPaymentLink(
     customerWallet: input.customerWallet,
     payoutAddressEvm: existing.payoutAddressEvm,
     amountUsdc: existing.amountUsdc,
+    settlementToken: existing.settlementToken,
     chainId: existing.chainId,
     priceId: existing.priceId,
     productName: existing.productName,

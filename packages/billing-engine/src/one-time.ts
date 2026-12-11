@@ -2,12 +2,16 @@ import {
   createWebhookEvent,
   assertPositiveAmountUsdc,
   normalizeEvmAddress,
+  parseSettlementToken,
+  normalizeSettlementToken,
   type BillingChainId,
   type BillingWebhookEvent,
+  type SettlementToken,
 } from "@autlantic/payments-recurring-core";
 import {
   chainConfigFor,
   encodeTransferCalldata,
+  tokenAddressFor,
   usdcToMicro,
 } from "@autlantic/chain-evm";
 import { newId } from "./id";
@@ -22,6 +26,7 @@ export type OneTimePayment = {
   customerWallet: string;
   payoutAddressEvm: string;
   amountUsdc: number;
+  settlementToken?: SettlementToken;
   status: OneTimePaymentStatus;
   priceId?: string;
   productName?: string;
@@ -44,6 +49,7 @@ export type CreateOneTimePaymentInput = {
   customerWallet: string;
   payoutAddressEvm: string;
   amountUsdc: number;
+  settlementToken?: SettlementToken;
   chainId: BillingChainId;
   priceId?: string;
   productName?: string;
@@ -72,7 +78,10 @@ export type OneTimeCheckoutSessionView = {
   interval: "once";
   chainId: number;
   network: string;
+  /** Settlement ERC-20. Name kept for checkout UI back-compat. */
   usdcAddress: string;
+  settlementToken: SettlementToken;
+  tokenAddress: string;
   merchantPayout: string;
   customerWallet: string;
   transferCalldata: string;
@@ -92,6 +101,7 @@ export function createOneTimePayment(
   assertPositiveAmountUsdc(input.amountUsdc);
   const customerWallet = normalizeEvmAddress(input.customerWallet);
   const payoutAddressEvm = normalizeEvmAddress(input.payoutAddressEvm);
+  const settlementToken = parseSettlementToken(input.settlementToken);
   const now = new Date();
 
   const payment: OneTimePayment = {
@@ -101,6 +111,7 @@ export function createOneTimePayment(
     customerWallet,
     payoutAddressEvm,
     amountUsdc: input.amountUsdc,
+    settlementToken,
     status: "open",
     priceId: input.priceId,
     productName: input.productName,
@@ -207,6 +218,8 @@ export function buildOneTimeCheckoutSessionView(
   if (!payment) return null;
 
   const chain = chainConfigFor(payment.chainId);
+  const settlementToken = normalizeSettlementToken(payment.settlementToken);
+  const tokenAddress = tokenAddressFor(payment.chainId, settlementToken);
   const amountMicro = usdcToMicro(payment.amountUsdc);
   const transferCalldata = encodeTransferCalldata(payment.payoutAddressEvm, amountMicro);
   const listFromMeta = payment.metadata?.listAmountUsdc
@@ -225,7 +238,9 @@ export function buildOneTimeCheckoutSessionView(
     interval: "once",
     chainId: payment.chainId,
     network: chain.name,
-    usdcAddress: chain.usdcAddress,
+    usdcAddress: tokenAddress,
+    settlementToken,
+    tokenAddress,
     merchantPayout: payment.payoutAddressEvm,
     customerWallet: payment.customerWallet,
     transferCalldata,

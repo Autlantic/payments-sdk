@@ -1,11 +1,15 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { defaultSandboxChainId } from "@autlantic/chain-evm";
-import { VAULT_PLACEHOLDER_BASE_SEPOLIA } from "@autlantic/chain-evm";
+import {
+  defaultSandboxChainId,
+  EURC_BASE_SEPOLIA,
+  VAULT_PLACEHOLDER_BASE_SEPOLIA,
+} from "@autlantic/chain-evm";
 import {
   attemptInvoiceCharge,
   activateSubscriptionCheckout,
   activateSubscriptionLive,
+  buildCheckoutSessionView,
   cancelSubscription,
   completeMandate,
   createMemoryBillingStore,
@@ -38,6 +42,42 @@ describe("billing-engine", () => {
     assert.equal(result.invoice.status, "open");
     assert.equal(result.events.length, 2);
     assert.equal(result.subscription.intervalCount, 1);
+    assert.equal(result.subscription.settlementToken, "USDC");
+    assert.equal(result.invoice.settlementToken, "USDC");
+  });
+
+  it("stamps EURC settlement on subscription, invoice, and checkout session", () => {
+    const store = createMemoryBillingStore();
+    const result = createSubscription(store, {
+      merchantId: "mer_test",
+      merchantRef: "order_eurc",
+      walletAddress: "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb0",
+      payoutAddressEvm: "0x1111111111111111111111111111111111111111",
+      amountUsdc: 19.99,
+      settlementToken: "EURC",
+      interval: "month",
+      chainId: defaultSandboxChainId(),
+      vaultAddress: VAULT_PLACEHOLDER_BASE_SEPOLIA,
+    });
+
+    assert.equal(result.subscription.settlementToken, "EURC");
+    assert.equal(result.invoice.settlementToken, "EURC");
+
+    completeMandate(store, result.subscription.id);
+    const afterMandate = store.getSubscription(result.subscription.id)!;
+    store.saveSubscription({ ...afterMandate, status: "active" });
+    const renewed = createRenewalInvoice(store, result.subscription.id);
+    assert.ok(renewed);
+    assert.equal(renewed!.settlementToken, "EURC");
+
+    const session = buildCheckoutSessionView(store, result.subscription.id, {
+      vaultAddress: VAULT_PLACEHOLDER_BASE_SEPOLIA,
+      sandbox: true,
+    });
+    assert.ok(session);
+    assert.equal(session!.settlementToken, "EURC");
+    assert.equal(session!.tokenAddress, EURC_BASE_SEPOLIA);
+    assert.equal(session!.usdcAddress, EURC_BASE_SEPOLIA);
   });
 
   it("honors intervalCount for period end and advance", () => {

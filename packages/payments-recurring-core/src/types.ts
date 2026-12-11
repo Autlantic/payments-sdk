@@ -1,8 +1,12 @@
+import type { SettlementToken } from "./settlement";
+
 export type BillingChainId = 8453 | 84532;
 
 export type BillingNetwork = "base" | "base-sepolia";
 
 export type BillingInterval = "month" | "year" | "week" | "five_minute";
+
+export type { SettlementToken };
 
 export type SubscriptionStatus =
   | "incomplete"
@@ -85,7 +89,13 @@ export type RecurringSubscription = {
   planId?: string;
   payoutAddressEvm: string;
   walletAddress: string;
+  /**
+   * Major units of `settlementToken` (6 decimals on Base).
+   * Field name is historical; not USD-only when settlementToken is EURC.
+   */
   amountUsdc: number;
+  /** On-chain settlement asset. Missing on legacy rows → treat as USDC. */
+  settlementToken?: SettlementToken;
   interval: BillingInterval;
   /**
    * Billing steps per period (e.g. month × 3 = quarterly).
@@ -111,7 +121,9 @@ export type RecurringInvoice = {
   subscriptionId: string;
   merchantId: string;
   status: InvoiceStatus;
+  /** Major units of the subscription settlement token. */
   amountUsdc: number;
+  settlementToken?: SettlementToken;
   dueAt: Date;
   attemptCount: number;
   nextAttemptAt?: Date;
@@ -144,6 +156,8 @@ export type CreateSubscriptionInput = {
   walletAddress: string;
   payoutAddressEvm: string;
   amountUsdc: number;
+  /** Defaults to USDC. Must match the vault token passed as vaultAddress. */
+  settlementToken?: SettlementToken;
   interval: BillingInterval;
   /**
    * Billing steps per period (e.g. month × 3 = quarterly).
