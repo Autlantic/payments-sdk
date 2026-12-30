@@ -62,7 +62,7 @@ const billing = AutlanticBilling.fromEnv(); // no apiBaseUrl → in-process
 3. Create a payment link, open `/checkout/link/:id`, complete pay.
 4. Confirm renewals, cancel, refund, and void in Test.
 5. Verify webhook signatures with the **Test endpoint** secret.
-6. Repeat with a live key only after Test looks good (real USDC on Base).
+6. Repeat with a live key only after Test looks good (real USDC or EURC on Base).
 
 ## Monorepo commands
 

@@ -7,7 +7,7 @@ Autlantic Billing is **one hosted API**. Official SDKs are thin clients around t
 | Surface | Status | Package / artifact | Secrets |
 |---------|--------|--------------------|---------|
 | **Hosted HTTP API** | Available | [OpenAPI](/api/openapi) · `https://billing.autlantic.com` | Server API key |
-| **Node.js / TypeScript** | Available | [`@autlantic/payments-recurring`](https://www.npmjs.com/package/@autlantic/payments-recurring) **0.3.24** | Server only |
+| **Node.js / TypeScript** | Available | [`@autlantic/payments-recurring`](https://www.npmjs.com/package/@autlantic/payments-recurring) **0.3.26** | Server only |
 | **Python** | Available | [`autlantic-billing`](https://pypi.org/project/autlantic-billing/) **0.1.1** on PyPI | Server only |
 | **Go** | Available | [`github.com/Autlantic/payments-sdk/sdks/go`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/go) tag `sdks/go/v0.1.1` | Server only |
 | **PHP** | Available on Packagist | [`autlantic/billing`](https://packagist.org/packages/autlantic/billing) **0.1.3** | Server only |

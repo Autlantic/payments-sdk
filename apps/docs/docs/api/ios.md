@@ -3,7 +3,7 @@
 Official Autlantic Billing **mobile Checkout presenter** for iOS.
 Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) · [Languages](/guide/languages).
 
-**USDC on Base** · never put API keys or webhook secrets in the app.
+**USDC or EURC on Base** · never put API keys or webhook secrets in the app.
 
 Uses **Swift Package Manager** (not CocoaPods). Tag: `sdks/ios/v0.1.1`.
 

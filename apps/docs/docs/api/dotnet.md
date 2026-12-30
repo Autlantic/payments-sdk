@@ -3,7 +3,7 @@
 Official Autlantic Billing **server client** for .NET.
 Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) · [Languages](/guide/languages).
 
-**USDC on Base** · secrets server-only.
+**USDC or EURC on Base** · secrets server-only.
 
 Source: [`sdks/dotnet`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/dotnet). Package: [`Autlantic.Billing`](https://www.nuget.org/packages/Autlantic.Billing) **0.1.1** on NuGet.
 
@@ -26,6 +26,7 @@ var billing = AutlanticBilling.FromEnv(); // AUTLANTIC_BILLING_API_KEY
 JsonObject link = billing.CreatePaymentLink(new Dictionary<string, object?>
 {
   ["amountUsdc"] = 42,
+  ["settlementToken"] = "EURC",
   ["merchantRefPrefix"] = "invoice",
   ["successUrl"] = "myapp://billing/success",
   ["cancelUrl"] = "myapp://billing/cancel",

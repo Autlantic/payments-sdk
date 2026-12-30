@@ -306,3 +306,36 @@ describe("AutlanticBilling sandbox", () => {
     );
   });
 });
+
+describe("AutlanticBilling hosted getAccount", () => {
+  it("reads merchant KYC status and ceiling from GET /v1/account", async () => {
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      const url = String(input);
+      assert.equal(url, "https://billing.example/v1/account");
+      return new Response(
+        JSON.stringify({
+          merchantId: "mer_test",
+          mode: "test",
+          kycStatus: "approved",
+          maxAmountUsdc: 50000,
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    }) as typeof fetch;
+    try {
+      const billing = new AutlanticBilling({
+        merchantId: "mer_test",
+        apiBaseUrl: "https://billing.example",
+        apiKey: "abk_test_x",
+        sandbox: false,
+      });
+      const account = await billing.getAccount();
+      assert.equal(account.merchantId, "mer_test");
+      assert.equal(account.kycStatus, "approved");
+      assert.equal(account.maxAmountUsdc, 50000);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+});

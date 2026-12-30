@@ -3,9 +3,9 @@
 Official Autlantic Billing **server client** for Node.js / TypeScript.
 Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) · [Languages](/guide/languages).
 
-**USDC on Base** · secrets server-only.
+**USDC or EURC on Base** · secrets server-only.
 
-[`@autlantic/payments-recurring`](https://www.npmjs.com/package/@autlantic/payments-recurring) **0.3.24** on npm (engine **0.3.28** / core **0.2.14** on the hosted stack). Includes `refundPayment`, `intervalCount` on create, and platform connected-merchant methods. Do not use **0.3.23** (broken workspace deps).
+[`@autlantic/payments-recurring`](https://www.npmjs.com/package/@autlantic/payments-recurring) **0.3.26** on npm (engine **0.3.30** / core **0.2.15** on the hosted stack). Includes `settlementToken` (`USDC` or `EURC`), `refundPayment`, `intervalCount` on create, and platform connected-merchant methods. `getAccount()` is in **0.3.27**. Do not use **0.3.23** (broken workspace deps).
 
 ## Test vs Live
 
@@ -54,7 +54,7 @@ AutlanticBilling.fromEnv();
 | `listProducts()` | List catalog products and prices (hosted API; `includeInactive` optional) |
 | `createProduct` / `updateProduct` / `createPrice` / `updatePrice` | Catalog writes (hosted API) |
 | `listCoupons` / `createCoupon` / `updateCoupon` / `deleteCoupon` | Coupon CRUD (hosted API; optional `scopeKey` / `metadata`; **0.3.13+**) |
-| `createPayment(input)` | Create one-time USDC payment + `/checkout/pay/:id` (optional `couponCode` **0.3.15+**) |
+| `createPayment(input)` | Create one-time USDC or EURC payment + `/checkout/pay/:id` (optional `couponCode` **0.3.15+**; optional `settlementToken`) |
 | `getPayment(id)` | Fetch one-time payment |
 | `confirmPayment(id, { txHash? })` | Confirm one-time payment |
 | `refundPayment(id, { amountUsdc?, refundTxHash? })` | Refund a paid one-time payment (`payment.refunded`; **0.3.21+**) |
@@ -82,13 +82,14 @@ AutlanticBilling.fromEnv();
 
 ### Payment links
 
-Share a fixed-amount URL (or QR of that URL). The payer opens hosted checkout; USDC settles to your payout wallet.
+Share a fixed-amount URL (or QR of that URL). The payer opens hosted checkout; USDC or EURC settles to your payout wallet. `amountUsdc` is major units of the settlement token.
 
 ```ts
 const { paymentLink, url } = await billing.createPaymentLink({
   merchantRefPrefix: "invoice",
   payoutAddressEvm: "0xYourMerchantWallet…",
   amountUsdc: 42,
+  settlementToken: "EURC", // optional; omitted defaults to USDC
   description: "Consulting",
   maxUses: 1, // optional
 });

@@ -3,7 +3,7 @@
 Official Autlantic Billing **server client** for Python.
 Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) · [Languages](/guide/languages).
 
-**USDC on Base** · secrets server-only.
+**USDC or EURC on Base** · secrets server-only.
 
 ```bash
 pip install autlantic-billing
@@ -20,6 +20,7 @@ billing = AutlanticBilling.from_env()  # AUTLANTIC_BILLING_API_KEY required
 
 link = billing.create_payment_link({
     "amountUsdc": 42,
+    "settlementToken": "EURC",  # optional; omitted defaults to USDC
     "merchantRefPrefix": "invoice",
     "description": "Consulting",
     "successUrl": "myapp://billing/success",

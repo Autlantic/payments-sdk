@@ -24,7 +24,7 @@ Optional: also configure Better Stack (or similar) to poll `https://billing.autl
 
 | Feature | Status | Notes |
 |---------|--------|-------|
-| USDC subscriptions (no trial) | enterprise-proven | See lifecycle guide |
+| USDC or EURC subscriptions (no trial) | enterprise-proven | See lifecycle guide. Commerce plugins settle USD/USDC as USDC and EUR/EURC as EURC. |
 | Subscription trials (`trialDays`, charge after trial) | enterprise-proven (test mode) | API + hosted checkout UI + multi-merchant isolation proven on billing.autlantic.com. Live-mode first charge after trial **not proven**. See [Trials](/guide/trials). |
 | Catalog `Price.trialDays` field | Available | Portal / API store the field |
 

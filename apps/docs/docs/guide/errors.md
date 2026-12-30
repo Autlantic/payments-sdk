@@ -8,7 +8,7 @@ import type { InvoiceFailureCode, RecurringInvoice } from "@autlantic/payments-r
 function explain(invoice: RecurringInvoice): string {
   switch (invoice.failureCode) {
     case "INSUFFICIENT_BALANCE":
-      return "Member wallet needs more USDC";
+      return "Member wallet needs more of the checkout token";
     case "ALLOWANCE_REVOKED":
       return "Member must re-approve the vault";
     default:
@@ -21,7 +21,7 @@ function explain(invoice: RecurringInvoice): string {
 
 | Code | When it happens | Typical next step |
 |------|-----------------|-------------------|
-| `INSUFFICIENT_BALANCE` | Wallet USDC balance too low for the charge | Ask the member to fund the wallet; wait for [retry](/guide/retries) |
+| `INSUFFICIENT_BALANCE` | Wallet USDC or EURC balance too low for the charge | Ask the member to fund the wallet; wait for [retry](/guide/retries) |
 | `ALLOWANCE_REVOKED` | ERC-20 allowance to the vault spender is zero / revoked | Send member back through approve / checkout |
 | `ALLOWANCE_TOO_LOW` | Allowance exists but is below this charge (or remaining cap) | Ask member to raise allowance / renew mandate |
 | `MANDATE_INACTIVE` | Mandate not `active` (pending, revoked, or expired) | Complete activation or create a new subscription |

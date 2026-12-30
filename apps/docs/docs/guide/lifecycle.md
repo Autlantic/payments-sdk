@@ -1,6 +1,6 @@
 # Lifecycle
 
-How a USDC subscription moves from create → activate → renew → fail/retry → cancel, and which webhooks fire.
+How a USDC or EURC subscription moves from create → activate → renew → fail/retry → cancel, and which webhooks fire.
 
 ## Happy path (no trial)
 

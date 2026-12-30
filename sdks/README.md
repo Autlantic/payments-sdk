@@ -5,7 +5,7 @@
 <h1 align="center">Autlantic Billing — SDKs</h1>
 
 <p align="center">
-  <strong>USDC payments on Base</strong><br />
+  <strong>USDC or EURC payments on Base</strong><br />
   Official clients for the same hosted Billing API. Server SDKs hold secrets; mobile Checkout only presents hosted URLs.
 </p>
 
@@ -26,7 +26,7 @@ README layout for every package: **[README.STANDARD.md](./README.STANDARD.md)**.
 | Surface | Status | Package / artifact | Secrets |
 |---------|--------|--------------------|---------|
 | **Hosted HTTP API** | Available | [OpenAPI](https://docs.autlantic.com/api/openapi) · `https://billing.autlantic.com` | Server API key |
-| **Node.js / TypeScript** | Available | [`@autlantic/payments-recurring`](https://www.npmjs.com/package/@autlantic/payments-recurring) **0.3.24** | Server only |
+| **Node.js / TypeScript** | Available | [`@autlantic/payments-recurring`](https://www.npmjs.com/package/@autlantic/payments-recurring) **0.3.26** | Server only |
 | **Python** | Available | [`autlantic-billing`](./python) · [PyPI](https://pypi.org/project/autlantic-billing/) **0.1.1** | Server only |
 | **Go** | Available | [`sdks/go`](./go) tag `sdks/go/v0.1.1` | Server only |
 | **PHP** | Available on Packagist | [`autlantic/billing`](./php) · [Packagist](https://packagist.org/packages/autlantic/billing) **0.1.3** · [billing-php](https://github.com/Autlantic/billing-php) | Server only |

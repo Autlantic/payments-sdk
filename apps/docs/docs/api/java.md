@@ -3,7 +3,7 @@
 Official Autlantic Billing **server client** for Java.
 Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) · [Languages](/guide/languages).
 
-**USDC on Base** · secrets server-only.
+**USDC or EURC on Base** · secrets server-only.
 
 Source: [`sdks/java`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/java). Package: [`com.autlantic:billing`](https://central.sonatype.com/artifact/com.autlantic/billing) **0.1.2** on Maven Central.
 
@@ -34,6 +34,7 @@ AutlanticBilling billing = AutlanticBilling.fromEnv(); // AUTLANTIC_BILLING_API_
 
 Map<String, Object> link = billing.createPaymentLink(Map.of(
   "amountUsdc", 42,
+  "settlementToken", "EURC",
   "merchantRefPrefix", "invoice",
   "successUrl", "myapp://billing/success",
   "cancelUrl", "myapp://billing/cancel"

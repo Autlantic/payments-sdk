@@ -1,6 +1,6 @@
 # Examples
 
-Runnable apps that show how to integrate Autlantic Billing (USDC on Base, settlement to your merchant wallet).
+Runnable apps that show how to integrate Autlantic Billing (USDC or EURC on Base, settlement to your merchant wallet).
 
 | Example | What it shows |
 |---------|----------------|

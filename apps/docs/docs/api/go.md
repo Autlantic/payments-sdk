@@ -3,7 +3,7 @@
 Official Autlantic Billing **server client** for Go.
 Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) · [Languages](/guide/languages).
 
-**USDC on Base** · secrets server-only.
+**USDC or EURC on Base** · secrets server-only.
 
 ```bash
 go get github.com/Autlantic/payments-sdk/sdks/go@v0.1.1
@@ -23,6 +23,7 @@ if err != nil {
 
 link, err := client.CreatePaymentLink(map[string]any{
   "amountUsdc": 42,
+  "settlementToken": "EURC", // optional; omitted defaults to USDC
   "merchantRefPrefix": "invoice",
   "successUrl": "myapp://billing/success",
   "cancelUrl": "myapp://billing/cancel",

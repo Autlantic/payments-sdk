@@ -32,7 +32,7 @@ Examples only; actual scope depends on what the merchant sends:
 - Wallet / payout addresses and on-chain transaction references
 - Webhook delivery and support correspondence
 
-Autlantic Billing settles USDC on Base to merchant-configured addresses and does not custody merchant subscription revenue.
+Autlantic Billing settles USDC or EURC on Base to merchant-configured addresses and does not custody merchant subscription revenue.
 
 ## 4. Processing instructions
 

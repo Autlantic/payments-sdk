@@ -71,7 +71,7 @@ Source and deploy notes: [integrations/shopify](https://github.com/Autlantic/pay
 
 ### Custom wiring (SDK + payment links)
 
-You can still accept Autlantic USDC for Shopify orders **without** the payments extension by using any [server SDK](/guide/languages) (or the HTTP API) next to Shopify:
+You can still accept Autlantic USDC or EURC for Shopify orders **without** the payments extension by using any [server SDK](/guide/languages) (or the HTTP API) next to Shopify:
 
 1. Create a single-use [payment link](/guide/payment-links) for the order amount with your merchant API key. Send `settlementToken: "EURC"` for EUR orders.
 2. Send the customer to the returned hosted checkout URL (email, draft order note, custom button, wholesale portal, etc.)

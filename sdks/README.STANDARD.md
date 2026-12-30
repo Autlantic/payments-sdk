@@ -21,7 +21,7 @@ All packages under `sdks/`, `packages/payments-recurring`, and `integrations/*` 
 <h1 align="center">Autlantic Billing — {Language or Platform}</h1>
 
 <p align="center">
-  <strong>USDC payments on Base</strong><br />
+  <strong>USDC or EURC payments on Base</strong><br />
   {One sentence: server client OR mobile Checkout OR commerce plugin.}
 </p>
 
@@ -39,7 +39,7 @@ All packages under `sdks/`, `packages/payments-recurring`, and `integrations/*` 
 
 ### Server SDKs (Python, Go, PHP, Java, .NET)
 
-1. **Why this SDK** — same Billing API as Node; non-custodial USDC on Base; secrets server-only  
+1. **Why this SDK** — same Billing API as Node; non-custodial USDC or EURC on Base; secrets server-only  
 2. **Install**  
 3. **Quick start** — `fromEnv` / create payment link (+ return URLs)  
 4. **Webhooks** — verify `x-autlantic-signature`  
@@ -74,7 +74,7 @@ Shopify READMEs must state **Payments Partner approval** for production checkout
 ## Rules
 
 - Lead with Autlantic branding, not the language/platform name alone.
-- One product sentence: **USDC payments on Base**.
+- One product sentence: **USDC or EURC payments on Base**.
 - Never show embedding `abk_*` or webhook secrets in mobile READMEs.
 - Point package docs to `https://docs.autlantic.com/api/{slug}` (or `/guide/commerce` for plugins).
 - Cross-link the monorepo: “Part of [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk).”
@@ -90,7 +90,7 @@ Same voice at the top of every `apps/docs/docs/api/*.md`:
 Official Autlantic Billing **{server client | mobile Checkout}** for {platform}.
 Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) · [Languages](/guide/languages).
 
-**USDC on Base** · secrets {server-only | never in the app}.
+**USDC or EURC on Base** · secrets {server-only | never in the app}.
 ```
 
 Then Install → Quick start → … → Related (always include Languages, Mobile, Security).

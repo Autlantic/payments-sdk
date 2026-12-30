@@ -1,6 +1,6 @@
 # Getting started
 
-Autlantic Billing verifies **USDC** on **Base**: recurring subscriptions, one-time payments, and shareable payment links. Funds settle to **your** EVM wallet (`payoutAddressEvm`). Autlantic does not custody member revenue.
+Autlantic Billing verifies **USDC or EURC** on **Base**: recurring subscriptions, one-time payments, and shareable payment links. USD and USDC settle USDC. EUR and EURC settle EURC. Funds settle to **your** EVM wallet (`payoutAddressEvm`). Autlantic does not custody member revenue.
 
 **Test** and **Live** are separate environments: the **API key** selects which one. Hosted checkout and data follow that key.
 
@@ -14,7 +14,7 @@ Published packages:
 
 - [@autlantic/payments-recurring](https://www.npmjs.com/package/@autlantic/payments-recurring) - main client (recommended)
 - [@autlantic/payments-recurring-core](https://www.npmjs.com/package/@autlantic/payments-recurring-core) - types and billing rules
-- [@autlantic/chain-evm](https://www.npmjs.com/package/@autlantic/chain-evm) - Base + USDC adapter
+- [@autlantic/chain-evm](https://www.npmjs.com/package/@autlantic/chain-evm) - Base + USDC/EURC adapter
 - [@autlantic/billing-engine](https://www.npmjs.com/package/@autlantic/billing-engine) - subscriptions, invoices, payment links
 
 Requires **Node.js 20+**.
@@ -63,7 +63,7 @@ const { subscription, checkoutUrl } = await billing.createSubscription({
 
 ## Quickstart (payment link)
 
-Share a URL or QR. The payer connects a wallet on hosted checkout; USDC settles to your payout address.
+Share a URL or QR. The payer connects a wallet on hosted checkout; USDC or EURC settles to your payout address.
 
 ```ts
 const { paymentLink, url } = await billing.createPaymentLink({

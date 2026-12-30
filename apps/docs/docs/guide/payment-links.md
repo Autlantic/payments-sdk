@@ -1,6 +1,6 @@
 # Payment links
 
-Share a **fixed-amount USDC** URL (or QR of that URL). The payer opens hosted checkout, connects a wallet, and pays once. Funds settle to your `payoutAddressEvm`.
+Share a **fixed-amount USDC or EURC** URL (or QR of that URL). The payer opens hosted checkout, connects a wallet, and pays once. Funds settle to your `payoutAddressEvm`. Pass `settlementToken: "EURC"` for EURC. Omitted tokens default to USDC.
 
 - No vault mandate or renewals
 - Public landing at `/checkout/link/:id`
@@ -9,7 +9,7 @@ Share a **fixed-amount USDC** URL (or QR of that URL). The payer opens hosted ch
 
 ## Opens vs paid
 
-Each time a payer starts checkout, the link’s **open** count increases (`useCount`). A separate **paid** count tracks confirmed USDC settlements. In the portal, Analytics shows opens → paid conversion and one-time / payment-link revenue.
+Each time a payer starts checkout, the link’s **open** count increases (`useCount`). A separate **paid** count tracks confirmed USDC or EURC settlements. In the portal, Analytics shows opens → paid conversion and one-time / payment-link revenue.
 
 ## SDK (sandbox)
 

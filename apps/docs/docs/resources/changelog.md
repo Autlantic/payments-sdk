@@ -1,5 +1,11 @@
 # Changelog
 
+## Node SDK 0.3.27 - hosted getAccount
+
+- `@autlantic/payments-recurring` **0.3.27** adds `getAccount()` for `GET /v1/account` (`kycStatus`, `maxAmountUsdc`)
+- SDK version header matches the package version
+- npm publish is pending
+
 ## Commerce EURC: Woo 1.1.9, Magento 1.1.3, Shopify 1.1.3, PHP 0.1.3
 
 Commerce plugins map store currency to the hosted settlement token. USD and USDC settle USDC. EUR and EURC settle EURC. No FX. Unsupported currencies such as GBP stay hidden. Payment links and Woo subscriptions send `settlementToken`. A present webhook token that does not match the order or session is held or rejected. Omitted webhook tokens remain allowed for older events. The same numeric KYC ceiling applies to EURC amounts.

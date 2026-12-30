@@ -1,8 +1,8 @@
 # One-time payments
 
-Autlantic Billing supports **one-time USDC** payments alongside recurring subscriptions.
+Autlantic Billing supports **one-time USDC or EURC** payments alongside recurring subscriptions.
 
-- Buyer sends USDC once to the merchant payout wallet
+- Buyer sends USDC or EURC once to the merchant payout wallet
 - No vault mandate, allowance, or renewals
 - Hosted checkout at `/checkout/pay/:id` (mirrors `/checkout/subscribe/:id`)
 
@@ -48,8 +48,8 @@ const { payment, checkoutUrl } = await billing.createPayment({
 
 On the hosted page:
 
-- Sandbox: **Simulate USDC transfer**
-- Live: **Connect wallet** (EIP-6963 / WalletConnect) → send USDC from the browser wallet → checkout confirms on-chain
+- Sandbox: **Simulate USDC transfer** or **Simulate EURC transfer**, matching the payment token
+- Live: **Connect wallet** (EIP-6963 / WalletConnect) → send the session token from the browser wallet → checkout confirms on-chain
 - Optional: apply or remove a portal coupon before paying (`POST` / `DELETE` `/checkout/pay/:id/coupon`). Merchant coupon CRUD: [Coupons](/guide/coupons).
 
 Confirmation uses `verifyUsdcPassPaymentFromTxHash` from `@autlantic/chain-evm`.

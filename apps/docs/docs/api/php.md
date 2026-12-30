@@ -52,7 +52,7 @@ Hosted mode only. Pins `Autlantic-Version: 2026-01-01`. Idempotent POSTs and ret
 | Method | Description |
 |--------|-------------|
 | `getAccount()` | Merchant KYC status and `maxAmountUsdc` (**0.1.2+**) |
-| `Settlement` | Store-currency mapping: USD/USDC → USDC, EUR/EURC → EURC (**0.1.3**, unreleased on Packagist) |
+| `Settlement` | Store-currency mapping: USD/USDC → USDC, EUR/EURC → EURC (**0.1.3**) |
 | `listProducts()` | Catalog |
 | `createSubscription($body)` | Incomplete subscription + checkout URL (optional `intervalCount`) |
 | `getSubscription($id)` | Fetch |

@@ -5,7 +5,7 @@
 <h1 align="center">@autlantic/payments-recurring-core</h1>
 
 <p align="center">
-  Shared types and pure billing rules for Autlantic recurring USDC payments on Base.
+  Shared types and pure billing rules for Autlantic recurring USDC or EURC payments on Base.
 </p>
 
 <p align="center">

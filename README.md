@@ -5,7 +5,7 @@
 <h1 align="center">Autlantic Payments SDK</h1>
 
 <p align="center">
-  <strong>USDC payments on Base</strong><br />
+  <strong>USDC or EURC payments on Base</strong><br />
   TypeScript SDK for subscriptions, one-time payments, payment links, invoices, webhooks, and sandbox testing.
 </p>
 
@@ -123,7 +123,7 @@ pnpm dev:docs   # local VitePress docs
 
 See [`examples/subscription-store`](./examples/subscription-store) for a runnable shop with **both**:
 
-- **One-time** USDC payments (`@autlantic/chain-evm`)
+- **One-time** USDC or EURC payments (`@autlantic/chain-evm`)
 - **Recurring** subscriptions (`@autlantic/payments-recurring`)
 
 ```bash

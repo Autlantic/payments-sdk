@@ -5,7 +5,7 @@
 <h1 align="center">Autlantic Billing — iOS</h1>
 
 <p align="center">
-  <strong>USDC payments on Base</strong><br />
+  <strong>USDC or EURC payments on Base</strong><br />
   Official mobile Checkout presenter. Opens hosted checkout URLs — no API keys in the app.
 </p>
 

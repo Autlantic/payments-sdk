@@ -27,7 +27,7 @@ Always verify `x-autlantic-signature` before trusting the body. Use the raw requ
 ## On-chain
 
 - Test keys use **Base Sepolia**. Live keys use **Base mainnet**.
-- USDC settles to the merchant `payoutAddressEvm`.
+- USDC or EURC settles to the merchant `payoutAddressEvm`.
 - Autlantic does not custody member subscription revenue.
 - Relayers sponsor network fees and submit billing transactions. They do not custody member or merchant subscription balances.
 

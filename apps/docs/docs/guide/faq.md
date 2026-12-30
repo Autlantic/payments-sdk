@@ -6,18 +6,18 @@ Short answers for evaluators comparing Autlantic Billing to card processors (Str
 
 | | Autlantic Billing | Typical card billing |
 |--|-------------------|----------------------|
-| Asset | **USDC** on **Base** | Fiat cards / ACH |
+| Asset | **USDC or EURC** on **Base** | Fiat cards / ACH |
 | Settlement | Straight to **your** EVM wallet | Processor balance → payout schedule |
 | Custody | Autlantic does **not** hold member revenue | Processor holds funds |
 | Mandate | Wallet allowance / vault approve | Card on file |
 | Chargebacks | On-chain finality (no card chargebacks) | Disputes / chargebacks |
-| Best for | Crypto-native products, global USDC | Mass-market fiat commerce |
+| Best for | Crypto-native products, global USDC or EURC | Mass-market fiat commerce |
 
-Use Autlantic when your members already have wallets (or you want them to) and you want programmable USDC renewals with settlement straight to your wallet.
+Use Autlantic when your members already have wallets (or you want them to) and you want programmable USDC or EURC renewals with settlement straight to your wallet.
 
 ## Do funds touch Autlantic?
 
-No. Settlement is to your `payoutAddressEvm`. Autlantic runs checkout, invoices, webhooks, and renewals. Member USDC moves wallet → your wallet on Base. Autlantic does not custody member subscription revenue. Relayers may sponsor gas and submit transactions; they do not hold member revenue. See the product [Non-custodial overview](https://autlantic.com/non-custodial).
+No. Settlement is to your `payoutAddressEvm`. Autlantic runs checkout, invoices, webhooks, and renewals. Member USDC or EURC moves wallet → your wallet on Base. Autlantic does not custody member subscription revenue. Relayers may sponsor gas and submit transactions; they do not hold member revenue. See the product [Non-custodial overview](https://autlantic.com/non-custodial).
 
 ## Test vs Live?
 

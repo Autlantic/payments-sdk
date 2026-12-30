@@ -4,7 +4,7 @@ Discount codes for hosted checkout and for merchant create APIs. Billing stores 
 
 ## Create and list (merchant API)
 
-Authenticate with your Test or Live API key. Percent off **or** fixed USDC off (not both).
+Authenticate with your Test or Live API key. Percent off **or** fixed token amount off (not both). The fixed amount uses the price settlement token.
 
 ```bash
 curl -X POST "$AUTLANTIC_BILLING_API_URL/v1/coupons" \

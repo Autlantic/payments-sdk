@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: Autlantic Billing
-  text: USDC on Base
-  tagline: TypeScript, Python, and Go server SDKs, iOS/Android Checkout, plus WooCommerce, Magento, and Shopify plugins. Hosted API for USDC subscriptions, one-time payments, and payment links. Non-custodial settlement to your EVM wallet.
+  text: USDC or EURC on Base
+  tagline: TypeScript, Python, and Go server SDKs, iOS/Android Checkout, plus WooCommerce, Magento, and Shopify plugins. Hosted API for USDC or EURC subscriptions, one-time payments, and payment links. Non-custodial settlement to your EVM wallet.
   actions:
     - theme: brand
       text: Get started
@@ -24,7 +24,7 @@ features:
   - title: Hosted API
     details: "REST with API key for any stack. OpenAPI, Autlantic-Version pin, Test and Live keys."
   - title: Payment links
-    details: "Fixed-amount shareable URL and QR. Payer opens hosted checkout; USDC settles to your wallet."
+    details: "Fixed-amount shareable URL and QR. Payer opens hosted checkout; USDC or EURC settles to your wallet."
 ---
 
 ## Ways to integrate

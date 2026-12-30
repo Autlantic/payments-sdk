@@ -57,7 +57,8 @@ Env vars:
 
 | Method | Description |
 |--------|-------------|
-| `createPayment(input)` | Create one-time USDC payment + hosted `/checkout/pay/:id` (optional `couponCode` **0.3.15+**) |
+| `getAccount()` | Merchant KYC status and `maxAmountUsdc` (hosted API; **0.3.27+**) |
+| `createPayment(input)` | Create one-time USDC or EURC payment + hosted `/checkout/pay/:id` (optional `couponCode` **0.3.15+**; optional `settlementToken`) |
 | `createPaymentLink(input)` | Create shareable payment link + `/checkout/link/:id` (URL / QR) |
 | `listPaymentLinks()` | List payment links for the merchant |
 | `getPaymentLink(id)` | Fetch a payment link |

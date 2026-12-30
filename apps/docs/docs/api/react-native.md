@@ -3,7 +3,7 @@
 Official Autlantic Billing **mobile Checkout presenter** for React Native.
 Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) · [Languages](/guide/languages).
 
-**USDC on Base** · never put API keys or webhook secrets in the app.
+**USDC or EURC on Base** · never put API keys or webhook secrets in the app.
 
 Source: [`sdks/react-native`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/react-native). Package: `@autlantic/checkout` **0.1.1**.
 

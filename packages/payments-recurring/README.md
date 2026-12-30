@@ -5,7 +5,7 @@
 <h1 align="center">Autlantic Billing — Node.js</h1>
 
 <p align="center">
-  <strong>USDC payments on Base</strong><br />
+  <strong>USDC or EURC payments on Base</strong><br />
   Official TypeScript server client for subscriptions, one-time payments, payment links, and webhooks.
 </p>
 

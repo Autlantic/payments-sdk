@@ -2,9 +2,9 @@
 
 Autlantic Billing is operated by **Autlantic Limited** (UK). This page summarizes how settlement, security, and data handling work for merchants integrating the hosted API and SDKs.
 
-## Non-custodial USDC on Base
+## Non-custodial USDC or EURC on Base
 
-- Live settlement uses **USDC on Base mainnet**. Test keys use **Base Sepolia**.
+- Live settlement uses **USDC or EURC on Base mainnet**. Test keys use **Base Sepolia**. USD and USDC settle USDC. EUR and EURC settle EURC. There is no FX conversion.
 - Member subscription and payment revenue settle to the merchant `payoutAddressEvm`. Autlantic does not custody that revenue.
 - Relayers sponsor network fees and submit billing transactions. They do not hold member or merchant subscription balances.
 
