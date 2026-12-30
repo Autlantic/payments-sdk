@@ -18,7 +18,7 @@
 
 ---
 
-Part of [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk). Depends on [`autlantic/billing`](../../sdks/php). Distribution zip: [woocommerce-autlantic releases](https://github.com/Autlantic/woocommerce-autlantic/releases) (**1.1.7**).
+Part of [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk). Depends on [`autlantic/billing`](../../sdks/php). Distribution zip: [woocommerce-autlantic releases](https://github.com/Autlantic/woocommerce-autlantic/releases) (**1.1.8**).
 
 USDC settles to your Billing account (payout wallet) in the Autlantic portal. Autlantic does not custody checkout funds.
 
@@ -32,10 +32,10 @@ Same hosted Billing API as Magento and the PHP SDK — create a payment link, re
 
 ```bash
 bash integrations/woocommerce/bin/package.sh
-# → integrations/woocommerce/dist/autlantic-billing-1.1.7.zip
+# → integrations/woocommerce/dist/autlantic-billing-1.1.8.zip
 ```
 
-Install from [WordPress.org](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) (**1.1.7**), or upload the vendored zip from [GitHub releases](https://github.com/Autlantic/woocommerce-autlantic/releases). The zip vendors `autlantic/billing` (no Composer on the store).
+Install from [WordPress.org](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) (**1.1.8**), or upload the vendored zip from [GitHub releases](https://github.com/Autlantic/woocommerce-autlantic/releases). The zip vendors `autlantic/billing` (no Composer on the store).
 
 **Monorepo / development**
 
@@ -89,6 +89,10 @@ cd integrations/woocommerce && composer install
 php bin/unit.php
 bash bin/package.sh
 ```
+
+### 1.1.8
+
+Checkout uses the merchant hosted USDC ceiling from `GET /v1/account` (500 until KYC is approved). Gateway hides above that amount and cart/checkout shows the limit.
 
 ### 1.1.7
 

@@ -171,15 +171,16 @@ final class Gateway extends \WC_Payment_Gateway
     }
 
     /**
-     * Absolute plugin ceiling (matches hosted KYC-approved max).
-     * Hosted API still rejects over 500 USDC until KYC is approved.
+     * Merchant USDC ceiling from hosted GET /v1/account (500 until KYC approved).
+     * Fail closed to 500 if the account response is unavailable.
      * Filter: autlantic_wc_max_amount_usdc
      */
     public static function max_amount_usdc(): float
     {
-        $max = (float) apply_filters('autlantic_wc_max_amount_usdc', 50000.0);
+        $merchant_max = Amount_Limit::max_amount_usdc();
+        $max = (float) apply_filters('autlantic_wc_max_amount_usdc', $merchant_max);
 
-        return $max > 0 ? $max : 50000.0;
+        return $max > 0 ? $max : Amount_Limit::FALLBACK;
     }
 
     public function is_available(): bool
@@ -430,6 +431,17 @@ final class Gateway extends \WC_Payment_Gateway
         if ($period === null) {
             throw new AutlanticBillingException(
                 'Subscription interval must be every 1–12 weeks or months, or every 1 year for Autlantic.',
+                'validation',
+            );
+        }
+
+        if ($amount > self::max_amount_usdc()) {
+            throw new AutlanticBillingException(
+                sprintf(
+                    'Order total %.2f USDC is above the Autlantic maximum of %.0f USDC for this store.',
+                    $amount,
+                    self::max_amount_usdc(),
+                ),
                 'validation',
             );
         }

@@ -295,6 +295,11 @@ describe("AutlanticBilling sandbox", () => {
         err instanceof AutlanticBillingError && err.type === "configuration_error",
     );
     await assert.rejects(
+      () => billing.getAccount(),
+      (err: unknown) =>
+        err instanceof AutlanticBillingError && err.type === "configuration_error",
+    );
+    await assert.rejects(
       () => billing.listConnectedMerchants(),
       (err: unknown) =>
         err instanceof AutlanticBillingError && err.type === "configuration_error",

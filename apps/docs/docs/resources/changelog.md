@@ -1,5 +1,11 @@
 # Changelog
 
+## Woo 1.1.8 + PHP 0.1.2 - merchant KYC USDC ceiling
+
+- Hosted `GET /v1/account` returns `kycStatus` and `maxAmountUsdc` (500 until KYC approved, then 50000 unless overridden)
+- PHP `getAccount()` (**0.1.2+**)
+- WooCommerce **1.1.8**: hide Autlantic above this merchant's ceiling, show the limit on cart and checkout, fail closed to 500 if the account route is unavailable
+
 ## Node SDK - EURC settlement token (Base)
 
 Per-plan USDC **or** EURC settlement on Base. Checkout follows the plan/price token (no FX, no “pay with either”).

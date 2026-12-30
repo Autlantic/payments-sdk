@@ -115,6 +115,10 @@ final class Admin_Tools
             }
 
             $billing = Client_Factory::from_gateway($gateway);
+            $account = $billing->getAccount();
+            $max = Amount_Limit::parse_max_amount_usdc(is_array($account) ? $account : []);
+            Amount_Limit::clear_cache($gateway);
+            set_transient(Amount_Limit::cache_key($gateway), $max, Amount_Limit::CACHE_TTL);
             $listed = $billing->listProducts();
             $products = is_array($listed['products'] ?? null) ? $listed['products'] : [];
 
@@ -153,13 +157,14 @@ final class Admin_Tools
             Checkout_Errors::clear();
             wp_send_json_success([
                 'message' => sprintf(
-                    /* translators: 1: test or live, 2: product count */
+                    /* translators: 1: test or live, 2: product count, 3: USDC ceiling */
                     __(
-                        'Ready (%1$s). API key ok, webhook secret set, billing account (payout wallet) ok. %2$d catalog products.',
+                        'Ready (%1$s). API key ok, webhook secret set, billing account (payout wallet) ok. %2$d catalog products. USDC checkout up to %3$s.',
                         'autlantic-billing-for-woocommerce',
                     ),
                     $billing->mode,
                     count($products),
+                    number_format_i18n($max, 0),
                 ),
             ]);
         } catch (AutlanticBillingException $e) {

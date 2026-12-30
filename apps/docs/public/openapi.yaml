@@ -29,6 +29,7 @@ servers:
   - url: http://localhost:8788
     description: Local billing-api
 tags:
+  - name: Account
   - name: Catalog
   - name: Subscriptions
   - name: Invoices
@@ -39,6 +40,32 @@ tags:
 security:
   - ApiKeyAuth: []
 paths:
+  /v1/account:
+    get:
+      tags: [Account]
+      summary: Merchant account limits
+      operationId: getAccount
+      description: KYC status and USDC ceiling for the authenticated merchant. Unapproved merchants use the default 500 USDC max; approved merchants use the KYC ceiling (50000 unless overridden).
+      responses:
+        "200":
+          description: Account limits for this API key
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [merchantId, mode, kycStatus, maxAmountUsdc]
+                properties:
+                  merchantId:
+                    type: string
+                  mode:
+                    type: string
+                    enum: [test, live]
+                  kycStatus:
+                    type: string
+                  maxAmountUsdc:
+                    type: number
+        "401":
+          description: Missing or invalid API key
   /v1/products:
     get:
       tags: [Catalog]

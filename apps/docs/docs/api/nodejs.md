@@ -50,6 +50,7 @@ AutlanticBilling.fromEnv();
 
 | Method | Description |
 |--------|-------------|
+| `getAccount()` | Merchant KYC status and `maxAmountUsdc` for this API key (hosted API) |
 | `listProducts()` | List catalog products and prices (hosted API; `includeInactive` optional) |
 | `createProduct` / `updateProduct` / `createPrice` / `updatePrice` | Catalog writes (hosted API) |
 | `listCoupons` / `createCoupon` / `updateCoupon` / `deleteCoupon` | Coupon CRUD (hosted API; optional `scopeKey` / `metadata`; **0.3.13+**) |

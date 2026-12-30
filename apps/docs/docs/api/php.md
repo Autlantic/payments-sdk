@@ -9,7 +9,7 @@ Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) 
 composer require autlantic/billing
 ```
 
-Packagist: [`autlantic/billing`](https://packagist.org/packages/autlantic/billing) **0.1.1** (refundPayment, Connect client methods). Mirror: [`Autlantic/billing-php`](https://github.com/Autlantic/billing-php). Source of truth remains `sdks/php` in payments-sdk.
+Packagist: [`autlantic/billing`](https://packagist.org/packages/autlantic/billing) **0.1.2** (`getAccount()`, refundPayment, Connect client methods). Mirror: [`Autlantic/billing-php`](https://github.com/Autlantic/billing-php). Source of truth remains `sdks/php` in payments-sdk.
 
 VCS fallback (if you cannot use Packagist):
 
@@ -51,6 +51,7 @@ Hosted mode only. Pins `Autlantic-Version: 2026-01-01`. Idempotent POSTs and ret
 
 | Method | Description |
 |--------|-------------|
+| `getAccount()` | Merchant KYC status and `maxAmountUsdc` (**0.1.2+**) |
 | `listProducts()` | Catalog |
 | `createSubscription($body)` | Incomplete subscription + checkout URL (optional `intervalCount`) |
 | `getSubscription($id)` | Fetch |

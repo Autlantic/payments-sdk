@@ -36,8 +36,15 @@
     label: el(Label, null),
     content: el(Content, null),
     edit: el(Content, null),
-    canMakePayment: function () {
-      return true;
+    canMakePayment: function (cart) {
+      var max = parseFloat(data.maxAmountUsdc || 500);
+      if (!(max > 0)) {
+        max = 500;
+      }
+      var totals = cart && cart.cartTotals ? cart.cartTotals : {};
+      var minor = parseInt(totals.total_price || '0', 10);
+      var total = Number.isFinite(minor) ? minor / 100 : 0;
+      return total <= max;
     },
     ariaLabel: title,
     supports: {

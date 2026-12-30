@@ -83,6 +83,16 @@ final class AutlanticBilling
         return str_contains($key, '_live_') ? 'live' : 'test';
     }
 
+    /**
+     * Merchant account limits for the API key (KYC status + maxAmountUsdc).
+     *
+     * @return array<string, mixed>
+     */
+    public function getAccount(): array
+    {
+        return $this->request('GET', '/v1/account');
+    }
+
     /** @return array<string, mixed> */
     public function listProducts(): array
     {

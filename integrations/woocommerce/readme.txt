@@ -4,7 +4,7 @@ Tags: woocommerce, payments, usdc, crypto, subscriptions
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -50,6 +50,11 @@ No. One-time checkout works without it. Install WooCommerce Subscriptions only i
 To the merchant payout wallet configured in the Autlantic portal, or the optional payout address in the gateway settings. Autlantic does not custody the payment.
 
 == Changelog ==
+
+= 1.1.8 =
+* Hide Autlantic checkout above this merchant's hosted USDC ceiling (500 until KYC approved).
+* Show "USDC payments are available up to {max} USDC" on cart and checkout when the total is over the limit.
+* Test readiness refreshes the cached ceiling from GET /v1/account.
 
 = 1.1.7 =
 * Register Blocks checkout payment method even when woocommerce_blocks_loaded already fired.

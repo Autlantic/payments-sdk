@@ -53,6 +53,7 @@ final class Blocks_Payment_Method extends AbstractPaymentMethodType
             'description' => $this->settings['description'] ?? '',
             'icon' => AUTLANTIC_WC_PLUGIN_URL . 'assets/img/mark-64.png',
             'supports' => ['products', 'refunds'],
+            'maxAmountUsdc' => Gateway::max_amount_usdc(),
         ];
     }
 }

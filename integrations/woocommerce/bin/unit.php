@@ -11,10 +11,15 @@ $root = dirname(__DIR__);
 if (!defined('ABSPATH')) {
     define('ABSPATH', $root . '/');
 }
+if (!defined('HOUR_IN_SECONDS')) {
+    define('HOUR_IN_SECONDS', 3600);
+}
 require_once $root . '/includes/Order_Match.php';
 require_once $root . '/includes/Webhook_Controller.php';
 require_once $root . '/includes/Subscriptions.php';
+require_once $root . '/includes/Amount_Limit.php';
 
+use Autlantic\WooCommerce\Amount_Limit;
 use Autlantic\WooCommerce\Order_Match;
 use Autlantic\WooCommerce\Subscriptions;
 use Autlantic\WooCommerce\Webhook_Controller;
@@ -130,10 +135,41 @@ expect(
     is_string($gatewayPhp) && str_contains($gatewayPhp, 'max_amount_usdc'),
     'gateway exposes max_amount_usdc ceiling',
 );
+expect(
+    Amount_Limit::parse_max_amount_usdc(['maxAmountUsdc' => 500]) === 500.0,
+    'parse account max 500',
+);
+expect(
+    Amount_Limit::parse_max_amount_usdc(['maxAmountUsdc' => 50000]) === 50000.0,
+    'parse account max 50000',
+);
+expect(
+    Amount_Limit::parse_max_amount_usdc([]) === Amount_Limit::FALLBACK,
+    'parse missing max falls back to 500',
+);
+expect(
+    is_string($gatewayPhp) && str_contains($gatewayPhp, 'Amount_Limit::max_amount_usdc'),
+    'gateway uses merchant account ceiling',
+);
+$blocksJs = file_get_contents($root . '/assets/js/blocks.js');
+expect(
+    is_string($blocksJs) && str_contains($blocksJs, 'maxAmountUsdc'),
+    'blocks canMakePayment uses maxAmountUsdc',
+);
+$pluginPhp = file_get_contents($root . '/includes/Plugin.php');
+expect(
+    is_string($pluginPhp) && str_contains($pluginPhp, 'woocommerce_store_api_cart_errors'),
+    'plugin surfaces amount ceiling on Blocks cart errors',
+);
+$amountPhp = file_get_contents($root . '/includes/Amount_Limit.php');
+expect(
+    is_string($amountPhp) && str_contains($amountPhp, 'store_api_cart_errors'),
+    'amount limit handles Store API cart errors',
+);
 $mainPhp = file_get_contents($root . '/autlantic-billing.php');
 expect(
-    is_string($mainPhp) && str_contains($mainPhp, "Version:           1.1.7"),
-    'plugin version 1.1.7',
+    is_string($mainPhp) && str_contains($mainPhp, "Version:           1.1.8"),
+    'plugin version 1.1.8',
 );
 
 if ($failed > 0) {

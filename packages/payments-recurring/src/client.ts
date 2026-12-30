@@ -412,6 +412,21 @@ export class AutlanticBilling {
     });
   }
 
+  /** Merchant KYC status and USDC ceiling for this API key (hosted API). */
+  async getAccount(): Promise<{
+    merchantId: string;
+    mode: "test" | "live";
+    kycStatus: string;
+    maxAmountUsdc: number;
+  }> {
+    if (this.localStore) {
+      throw AutlanticBillingError.configuration(
+        "getAccount requires apiBaseUrl (hosted account limits)",
+      );
+    }
+    return this.get("/v1/account");
+  }
+
   /** Active products and prices from the merchant catalog (hosted API). */
   async listProducts(input?: {
     includeInactive?: boolean;
