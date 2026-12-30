@@ -21,15 +21,15 @@ Part of [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk). Lan
 
 | Integration | Path | Status | Install |
 |-------------|------|--------|---------|
-| WooCommerce | [`woocommerce/`](./woocommerce) | Published (**1.1.8**) | [WordPress.org](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) · [GitHub release](https://github.com/Autlantic/woocommerce-autlantic/releases) |
-| Magento 2 | [`magento/`](./magento) | Published (Packagist **1.1.2**) | [`composer require autlantic/module-billing:^1.1`](https://packagist.org/packages/autlantic/module-billing) |
+| WooCommerce | [`woocommerce/`](./woocommerce) | Published (**1.1.9**) | [WordPress.org](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) · [GitHub release](https://github.com/Autlantic/woocommerce-autlantic/releases) |
+| Magento 2 | [`magento/`](./magento) | Published (Packagist **1.1.3**) | [`composer require autlantic/module-billing:^1.1`](https://packagist.org/packages/autlantic/module-billing) |
 | Shopify | [`shopify/`](./shopify) | Source published; checkout **blocked (external)** on Payments Partner; [custom wiring](https://docs.autlantic.com/guide/commerce#shopify) | [shopify-autlantic](https://github.com/Autlantic/shopify-autlantic) |
 
 ## Shared behavior
 
 - One-time checkout uses single-use Autlantic **payment links** and hosted checkout
 - Webhooks use `x-autlantic-signature` and the portal endpoint secret
-- Published Woo **1.1.8** and Magento **1.1.2** accept USD or USDC. Next builds (Woo **1.1.9**, Magento **1.1.3**, Shopify **1.1.3**) also accept EUR or EURC.
+- Published Woo **1.1.9**, Magento **1.1.3**, and Shopify **1.1.3** accept USD, USDC, EUR, or EURC.
 - WooCommerce **1.1.5+** one-time refunds via `refundPayment` / `payment.refunded`; Magento credit memo still invoice-backed; invoice refunds apply where an Autlantic invoice id exists (Woo subscriptions path)
 
 Publishing / mirrors: [`sdks/PUBLISHING.md`](../sdks/PUBLISHING.md) · Docs: [Commerce plugins](https://docs.autlantic.com/guide/commerce).

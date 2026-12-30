@@ -4,11 +4,11 @@ Official store plugins for **USDC or EURC on Base** via the hosted Autlantic Bil
 
 | Platform | Status | Install | Source |
 |----------|--------|---------|--------|
-| **WooCommerce** | Available (**1.1.8**) | [WordPress.org](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) · [GitHub release zip](https://github.com/Autlantic/woocommerce-autlantic/releases) | [`integrations/woocommerce`](https://github.com/Autlantic/payments-sdk/tree/main/integrations/woocommerce) · mirror [woocommerce-autlantic](https://github.com/Autlantic/woocommerce-autlantic) |
-| **Magento 2** | Available (**1.1.2**) | Packagist [`autlantic/module-billing`](https://packagist.org/packages/autlantic/module-billing) | [`integrations/magento`](https://github.com/Autlantic/payments-sdk/tree/main/integrations/magento) · mirror [magento-autlantic](https://github.com/Autlantic/magento-autlantic) |
+| **WooCommerce** | Available (**1.1.9**) | [WordPress.org](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) · [GitHub release zip](https://github.com/Autlantic/woocommerce-autlantic/releases) | [`integrations/woocommerce`](https://github.com/Autlantic/payments-sdk/tree/main/integrations/woocommerce) · mirror [woocommerce-autlantic](https://github.com/Autlantic/woocommerce-autlantic) |
+| **Magento 2** | Available (**1.1.3**) | Packagist [`autlantic/module-billing`](https://packagist.org/packages/autlantic/module-billing) | [`integrations/magento`](https://github.com/Autlantic/payments-sdk/tree/main/integrations/magento) · mirror [magento-autlantic](https://github.com/Autlantic/magento-autlantic) |
 | **Shopify** | Checkout **blocked (external)** on Payments Partner; custom wiring available | See [Shopify](#shopify) below | [`integrations/shopify`](https://github.com/Autlantic/payments-sdk/tree/main/integrations/shopify) · mirror [shopify-autlantic](https://github.com/Autlantic/shopify-autlantic) |
 
-Published WooCommerce **1.1.8** and Magento **1.1.2** accept **USD** or **USDC**. This repository’s next plugin builds (Woo **1.1.9**, Magento **1.1.3**, Shopify **1.1.3**) also accept **EUR** or **EURC**. USD and USDC settle USDC. EUR and EURC settle EURC. There is no FX conversion and no “pay with either token.” You need a merchant portal API key (`abk_test_…` / `abk_live_…`) and a webhook endpoint secret.
+Published WooCommerce **1.1.9**, Magento **1.1.3**, and Shopify app **1.1.3** accept **USD**, **USDC**, **EUR**, or **EURC**. USD and USDC settle USDC. EUR and EURC settle EURC. There is no FX conversion and no “pay with either token.” You need a merchant portal API key (`abk_test_…` / `abk_live_…`) and a webhook endpoint secret.
 
 ## Shared checkout flow
 
@@ -21,7 +21,7 @@ One-time payments support `POST /v1/payments/:id/refund` (ledger + `payment.refu
 
 ## WooCommerce
 
-Plugin slug: [`autlantic-billing-for-woocommerce`](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) **1.1.8**. Install from WordPress.org (Plugins → Add New → search Autlantic), or upload the vendored zip from [GitHub releases](https://github.com/Autlantic/woocommerce-autlantic/releases).
+Plugin slug: [`autlantic-billing-for-woocommerce`](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) **1.1.9**. Install from WordPress.org (Plugins → Add New → search Autlantic), or upload the vendored zip from [GitHub releases](https://github.com/Autlantic/woocommerce-autlantic/releases).
 
 1. WooCommerce → Settings → Payments → **Autlantic Billing**
 2. Paste API key and webhook signing secret
@@ -33,7 +33,7 @@ Optional soft dependency: [WooCommerce Subscriptions](https://woocommerce.com/pr
 
 ## Magento 2
 
-Composer module [`autlantic/module-billing`](https://packagist.org/packages/autlantic/module-billing) **1.1.2** (Magento module name `Autlantic_Magento`). Requires Magento Open Source / Adobe Commerce 2.4.6+ (or Mage-OS) and PHP 8.1+. Depends on [`autlantic/billing`](https://packagist.org/packages/autlantic/billing) **^0.1.1** (Packagist). One-time credit memos call `refundPayment`; invoice-backed orders still use `refundInvoice`.
+Composer module [`autlantic/module-billing`](https://packagist.org/packages/autlantic/module-billing) **1.1.3** (Magento module name `Autlantic_Magento`). Requires Magento Open Source / Adobe Commerce 2.4.6+ (or Mage-OS) and PHP 8.1+. Depends on [`autlantic/billing`](https://packagist.org/packages/autlantic/billing) **^0.1.3** (Packagist). One-time credit memos call `refundPayment`; invoice-backed orders still use `refundInvoice`.
 
 **Production (Packagist)**
 
@@ -65,7 +65,7 @@ Full README: [integrations/magento](https://github.com/Autlantic/payments-sdk/bl
 
 Offsite payments app (Hono) plus a payments extension. **Listing Autlantic at Shopify Checkout requires an approved Shopify Payments Partner app.** Ordinary Partner status is not enough. Until approval, merchants cannot enable Autlantic as a payment method on production checkouts. Status: **blocked (external)**.
 
-Owned app code (**1.1.2**): OAuth, per-shop Autlantic credentials, HMAC + GDPR/uninstall, settings readiness / test connection / activity / session ids, and `refundPayment` when a payment id is known.
+Owned app code (**1.1.3**): OAuth, per-shop Autlantic credentials, HMAC + GDPR/uninstall, settings readiness / test connection / activity / session ids, USD/USDC or EUR/EURC settlement, and `refundPayment` when a payment id is known.
 
 Source and deploy notes: [integrations/shopify](https://github.com/Autlantic/payments-sdk/blob/main/integrations/shopify/README.md) · mirror [shopify-autlantic](https://github.com/Autlantic/shopify-autlantic).
 

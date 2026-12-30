@@ -38,7 +38,7 @@ bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
-Package: [`autlantic/module-billing`](https://packagist.org/packages/autlantic/module-billing) (published **1.1.2**; this tree is **1.1.3**) · depends on [`autlantic/billing`](https://packagist.org/packages/autlantic/billing) **^0.1.3**.
+Package: [`autlantic/module-billing`](https://packagist.org/packages/autlantic/module-billing) (published **1.1.3**) · depends on [`autlantic/billing`](https://packagist.org/packages/autlantic/billing) **^0.1.3**.
 
 **Fallback (VCS mirror)** if Packagist is unavailable:
 

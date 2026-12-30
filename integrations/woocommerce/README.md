@@ -18,7 +18,7 @@
 
 ---
 
-Part of [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk). Depends on [`autlantic/billing`](../../sdks/php). Distribution zip: [woocommerce-autlantic releases](https://github.com/Autlantic/woocommerce-autlantic/releases) (published **1.1.8**; this tree is **1.1.9**).
+Part of [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk). Depends on [`autlantic/billing`](../../sdks/php). Distribution zip: [woocommerce-autlantic releases](https://github.com/Autlantic/woocommerce-autlantic/releases) (published **1.1.9**).
 
 USD/USDC settle USDC. EUR/EURC settle EURC. Funds settle to your Billing payout wallet. Autlantic does not custody checkout funds.
 
@@ -35,7 +35,7 @@ bash integrations/woocommerce/bin/package.sh
 # → integrations/woocommerce/dist/autlantic-billing-1.1.9.zip
 ```
 
-Install from [WordPress.org](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) (**1.1.8** until 1.1.9 is published), or upload the vendored zip from [GitHub releases](https://github.com/Autlantic/woocommerce-autlantic/releases). The zip vendors `autlantic/billing` (no Composer on the store).
+Install from [WordPress.org](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) (**1.1.9**), or upload the vendored zip from [GitHub releases](https://github.com/Autlantic/woocommerce-autlantic/releases). The zip vendors `autlantic/billing` (no Composer on the store).
 
 **Monorepo / development**
 

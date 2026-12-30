@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased: commerce EURC (Woo 1.1.9, Magento 1.1.3, Shopify 1.1.3, PHP 0.1.3)
+## Commerce EURC: Woo 1.1.9, Magento 1.1.3, Shopify 1.1.3, PHP 0.1.3
 
-Commerce plugins map store currency to the hosted settlement token. USD and USDC settle USDC. EUR and EURC settle EURC. No FX. Unsupported currencies such as GBP stay hidden. Payment links and Woo subscriptions send `settlementToken`. A present webhook token that does not match the order or session is held or rejected. Omitted webhook tokens remain allowed for older events. The same numeric KYC ceiling applies to EURC amounts. WordPress.org, Packagist, and Shopify production stay on the currently published versions until those releases are asked for.
+Commerce plugins map store currency to the hosted settlement token. USD and USDC settle USDC. EUR and EURC settle EURC. No FX. Unsupported currencies such as GBP stay hidden. Payment links and Woo subscriptions send `settlementToken`. A present webhook token that does not match the order or session is held or rejected. Omitted webhook tokens remain allowed for older events. The same numeric KYC ceiling applies to EURC amounts.
 
-- PHP `Settlement` helpers (**0.1.3**)
-- WooCommerce **1.1.9**, Magento **1.1.3**, Shopify app **1.1.3**
+- PHP [`autlantic/billing`](https://packagist.org/packages/autlantic/billing) **0.1.3** on Packagist (`Settlement`, `getAccount()`)
+- WooCommerce **1.1.9** on [WordPress.org](https://wordpress.org/plugins/autlantic-billing-for-woocommerce/) and [GitHub releases](https://github.com/Autlantic/woocommerce-autlantic/releases)
+- Magento [`autlantic/module-billing`](https://packagist.org/packages/autlantic/module-billing) **1.1.3** on Packagist
+- Shopify app **1.1.3**. Checkout listing remains **blocked (external)** on Shopify Payments Partner.
 - Hosted create routes reject unknown `settlementToken` values such as `GBP` with 400. Omitted tokens still default to USDC.
 
 ## Woo 1.1.8 + PHP 0.1.2 - merchant KYC USDC ceiling
