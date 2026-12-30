@@ -122,6 +122,8 @@ paths:
                   properties:
                     amountUsdc:
                       type: number
+                    settlementToken:
+                      $ref: "#/components/schemas/SettlementToken"
                     interval:
                       $ref: "#/components/schemas/CatalogPriceInterval"
                     trialDays:
@@ -201,6 +203,8 @@ paths:
               properties:
                 amountUsdc:
                   type: number
+                settlementToken:
+                  $ref: "#/components/schemas/SettlementToken"
                 interval:
                   $ref: "#/components/schemas/CatalogPriceInterval"
                 trialDays:
@@ -700,6 +704,10 @@ paths:
                   checkoutUrl:
                     type: string
                     format: uri
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
 
   /v1/payments/{id}:
     get:
@@ -761,6 +769,10 @@ paths:
                   url:
                     type: string
                     format: uri
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
 
   /v1/payment-links/{id}:
     get:
@@ -1364,6 +1376,8 @@ components:
           type: string
         amountUsdc:
           type: number
+        settlementToken:
+          $ref: "#/components/schemas/SettlementToken"
         interval:
           $ref: "#/components/schemas/CatalogPriceInterval"
         trialDays:
@@ -1418,6 +1432,8 @@ components:
           type: string
         amountUsdc:
           type: number
+        settlementToken:
+          $ref: "#/components/schemas/SettlementToken"
         interval:
           type: string
         walletAddress:
@@ -1456,6 +1472,8 @@ components:
           type: string
         amountUsdc:
           type: number
+        settlementToken:
+          $ref: "#/components/schemas/SettlementToken"
         customerWallet:
           type: string
         merchantRef:
@@ -1472,12 +1490,20 @@ components:
           type: string
         amountUsdc:
           type: number
+        settlementToken:
+          $ref: "#/components/schemas/SettlementToken"
         description:
           type: [string, "null"]
         useCount:
           type: integer
         maxUses:
           type: [integer, "null"]
+
+    SettlementToken:
+      type: string
+      enum: [USDC, EURC]
+      default: USDC
+      description: Settlement asset on Base. Omitted values default to USDC. Unknown values such as GBP return 400.
 
     CreateSubscriptionRequest:
       type: object
@@ -1491,6 +1517,8 @@ components:
           type: string
         amountUsdc:
           type: number
+        settlementToken:
+          $ref: "#/components/schemas/SettlementToken"
         interval:
           type: string
           enum: [month, year, week, five_minute]
@@ -1624,6 +1652,8 @@ components:
           type: string
         amountUsdc:
           type: number
+        settlementToken:
+          $ref: "#/components/schemas/SettlementToken"
         priceId:
           type: string
         successUrl:
@@ -1646,6 +1676,8 @@ components:
           type: string
         amountUsdc:
           type: number
+        settlementToken:
+          $ref: "#/components/schemas/SettlementToken"
         priceId:
           type: string
         description:

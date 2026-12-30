@@ -14,6 +14,7 @@ $required = [
     $sdk . '/Webhook.php',
     $sdk . '/AutlanticBillingException.php',
     $sdk . '/AutlanticBilling.php',
+    $sdk . '/Settlement.php',
     $root . '/Autlantic/Billing/view/frontend/web/js/view/payment/method-renderer/autlantic.js',
     $root . '/Autlantic/Billing/Helper/OrderIndex.php',
     $root . '/Autlantic/Billing/Helper/OrderMatch.php',
@@ -108,8 +109,17 @@ if (($legacy['ok'] ?? false) === true || ($legacy['reason'] ?? '') !== 'legacy_s
 }
 
 $composer = json_decode((string) file_get_contents($root . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
-if (($composer['version'] ?? '') !== '1.1.2') {
-    fwrite(STDERR, "composer.json version must be 1.1.2\n");
+if (($composer['version'] ?? '') !== '1.1.3') {
+    fwrite(STDERR, "composer.json version must be 1.1.3\n");
+    exit(1);
+}
+if (($composer['require']['autlantic/billing'] ?? '') !== '^0.1.3') {
+    fwrite(STDERR, "composer.json must require autlantic/billing ^0.1.3\n");
+    exit(1);
+}
+$redirectPhp = (string) file_get_contents($root . '/Autlantic/Billing/Controller/Payment/Redirect.php');
+if (!str_contains($redirectPhp, "'settlementToken' => \$token")) {
+    fwrite(STDERR, "Redirect must send settlementToken\n");
     exit(1);
 }
 

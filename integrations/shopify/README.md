@@ -5,7 +5,7 @@
 <h1 align="center">Autlantic Billing — Shopify</h1>
 
 <p align="center">
-  <strong>USDC payments on Base</strong><br />
+  <strong>USDC or EURC payments on Base</strong><br />
   Official offsite payments app: each Shopify store connects <strong>its own</strong> Autlantic merchant.
 </p>
 
@@ -15,7 +15,7 @@ Part of [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk). Sam
 
 > **Checkout listing** still requires Shopify **Payments Partner** approval for the offsite payments extension. Status: **blocked (external)**.
 
-Until Partner approval, stores can still take Autlantic USDC via **custom wiring**: create a [payment link](https://docs.autlantic.com/guide/payment-links) with any server SDK, send the buyer to hosted checkout, verify the [webhook](https://docs.autlantic.com/guide/webhooks), then mark the Shopify order paid via Admin API. That is **not** Autlantic inside Shopify Checkout. Full notes: [Commerce plugins → Shopify](https://docs.autlantic.com/guide/commerce#shopify).
+Until Partner approval, stores can still take Autlantic USDC or EURC via **custom wiring**: create a [payment link](https://docs.autlantic.com/guide/payment-links) with any server SDK, send the buyer to hosted checkout, verify the [webhook](https://docs.autlantic.com/guide/webhooks), then mark the Shopify order paid via Admin API. That is **not** Autlantic inside Shopify Checkout. Full notes: [Commerce plugins → Shopify](https://docs.autlantic.com/guide/commerce#shopify).
 
 ## Merchant flow (payments app, after Partner approval)
 
@@ -23,6 +23,8 @@ Until Partner approval, stores can still take Autlantic USDC via **custom wiring
 2. Store opens app settings and pastes Autlantic portal credentials (API key, webhook secret, payout wallet).
 3. Store registers the **per-shop webhook URL** shown in settings in the Autlantic portal.
 4. Shopify payment session → Autlantic hosted checkout (using **that store’s** key) → webhook → resolve session.
+
+Owned app code **1.1.3**: USD/USDC sessions settle USDC; EUR/EURC sessions settle EURC. A present webhook `settlementToken` that does not match the session token is rejected.
 
 ## Host env (Railway / Autlantic ops)
 

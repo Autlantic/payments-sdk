@@ -7,7 +7,7 @@
   }
 
   var data = wc.wcSettings.getSetting('autlantic_data', {});
-  var title = data.title || 'USDC (Autlantic)';
+  var title = data.title || 'Autlantic';
   var description = data.description || '';
   var el = wp.element.createElement;
 

@@ -5,7 +5,7 @@
 <h1 align="center">Autlantic Billing — PHP</h1>
 
 <p align="center">
-  <strong>USDC payments on Base</strong><br />
+  <strong>USDC or EURC payments on Base</strong><br />
   Official server client for the hosted Autlantic Billing API.
 </p>
 
@@ -19,7 +19,7 @@
 
 ## Why this SDK
 
-Same Billing API as Node: create subscriptions, one-time payments, shareable payment links, and (for platform merchants) connected stores via `/v1/platform/connected-merchants`; verify webhooks. Non-custodial USDC on Base settles to your merchant `payoutAddressEvm`. API keys and webhook secrets stay on the server.
+Same Billing API as Node: create subscriptions, one-time payments, shareable payment links, and (for platform merchants) connected stores via `/v1/platform/connected-merchants`; verify webhooks. Non-custodial USDC or EURC on Base settles to your merchant `payoutAddressEvm`. `Settlement` helpers (**0.1.3**) map USD/USDC to USDC and EUR/EURC to EURC. API keys and webhook secrets stay on the server.
 
 ## Install
 

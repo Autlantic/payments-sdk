@@ -14,13 +14,32 @@ if (!defined('ABSPATH')) {
 if (!defined('HOUR_IN_SECONDS')) {
     define('HOUR_IN_SECONDS', 3600);
 }
+if (!function_exists('__')) {
+    /**
+     * @param string $text
+     * @param string|null $domain
+     */
+    function __($text, $domain = null)
+    {
+        return $text;
+    }
+}
+$autoload = $root . '/vendor/autoload.php';
+if (!is_readable($autoload)) {
+    fwrite(STDERR, "vendor autoload missing\n");
+    exit(1);
+}
+require_once $autoload;
 require_once $root . '/includes/Order_Match.php';
 require_once $root . '/includes/Webhook_Controller.php';
 require_once $root . '/includes/Subscriptions.php';
 require_once $root . '/includes/Amount_Limit.php';
+require_once $root . '/includes/Order_Meta.php';
 
+use Autlantic\Billing\Settlement;
 use Autlantic\WooCommerce\Amount_Limit;
 use Autlantic\WooCommerce\Order_Match;
+use Autlantic\WooCommerce\Order_Meta;
 use Autlantic\WooCommerce\Subscriptions;
 use Autlantic\WooCommerce\Webhook_Controller;
 
@@ -168,8 +187,37 @@ expect(
 );
 $mainPhp = file_get_contents($root . '/autlantic-billing.php');
 expect(
-    is_string($mainPhp) && str_contains($mainPhp, "Version:           1.1.8"),
-    'plugin version 1.1.8',
+    is_string($mainPhp) && str_contains($mainPhp, "Version:           1.1.9"),
+    'plugin version 1.1.9',
+);
+expect(Settlement::settlementTokenForStoreCurrency('USD') === 'USDC', 'USD maps to USDC');
+expect(Settlement::settlementTokenForStoreCurrency('EUR') === 'EURC', 'EUR maps to EURC');
+expect(!Settlement::isSupportedStoreCurrency('GBP'), 'GBP is unsupported');
+expect(
+    Settlement::webhookTokenMatches('', 'EURC') && !Settlement::webhookTokenMatches('USDC', 'EURC'),
+    'webhook token match allows omitted and rejects mismatch',
+);
+expect(
+    is_string($gatewayPhp) && str_contains($gatewayPhp, "'settlementToken' => \$token"),
+    'gateway sends settlementToken on checkout',
+);
+$blocksPhp = file_get_contents($root . '/includes/Blocks_Payment_Method.php');
+expect(
+    is_string($blocksPhp) && str_contains($blocksPhp, 'Subscriptions::gateway_supports()'),
+    'blocks advertise subscription supports when Woo Subscriptions is active',
+);
+$amountPhpNotice = file_get_contents($root . '/includes/Amount_Limit.php');
+expect(
+    is_string($amountPhpNotice) && str_contains($amountPhpNotice, '%1$s payments are available up to'),
+    'ceiling notice names the store token',
+);
+expect(
+    Order_Meta::resolved_checkout_title('USDC (Autlantic)') === Order_Meta::default_checkout_title(),
+    'default USDC title follows store token',
+);
+expect(
+    Order_Meta::resolved_checkout_description('Pay with USDC on Base via Autlantic.') === Order_Meta::default_checkout_description(),
+    'legacy USDC checkout description follows store token',
 );
 
 if ($failed > 0) {

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: commerce EURC (Woo 1.1.9, Magento 1.1.3, Shopify 1.1.3, PHP 0.1.3)
+
+Commerce plugins map store currency to the hosted settlement token. USD and USDC settle USDC. EUR and EURC settle EURC. No FX. Unsupported currencies such as GBP stay hidden. Payment links and Woo subscriptions send `settlementToken`. A present webhook token that does not match the order or session is held or rejected. Omitted webhook tokens remain allowed for older events. The same numeric KYC ceiling applies to EURC amounts. WordPress.org, Packagist, and Shopify production stay on the currently published versions until those releases are asked for.
+
+- PHP `Settlement` helpers (**0.1.3**)
+- WooCommerce **1.1.9**, Magento **1.1.3**, Shopify app **1.1.3**
+- Hosted create routes reject unknown `settlementToken` values such as `GBP` with 400. Omitted tokens still default to USDC.
+
 ## Woo 1.1.8 + PHP 0.1.2 - merchant KYC USDC ceiling
 
 - Hosted `GET /v1/account` returns `kycStatus` and `maxAmountUsdc` (500 until KYC approved, then 50000 unless overridden)

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Autlantic\Magento\Model;
 
+use Autlantic\Billing\Settlement;
 use Autlantic\Magento\Helper\Config;
 use Autlantic\Magento\Helper\OrderIndex;
 use Autlantic\Magento\Helper\OrderMatch;
@@ -82,6 +83,20 @@ final class EventHandler
             ? (float) $payment['amountUsdc']
             : (isset($payment['amount']) ? (float) $payment['amount'] : -1.0);
         $orderTotal = OrderMeta::amountUsdc($order);
+        if (OrderMeta::currencySupported($order)
+            && !Settlement::webhookTokenMatches(
+                $payment['settlementToken'] ?? '',
+                OrderMeta::settlementToken($order),
+            )
+        ) {
+            $order->setState(Order::STATE_HOLDED);
+            $holdStatus = $order->getConfig()->getStateDefaultStatus(Order::STATE_HOLDED) ?: 'holded';
+            $order->setStatus($holdStatus);
+            $order->addCommentToStatusHistory(__('Autlantic payment.paid held: token_mismatch.'));
+            $this->orderRepository->save($order);
+
+            return;
+        }
         $paidOk = OrderMatch::paymentPaidOk(
             $paidAmount >= 0 ? $paidAmount : $orderTotal,
             $orderTotal,
@@ -150,6 +165,20 @@ final class EventHandler
         $invoiceId = (string) ($invoice['id'] ?? '');
         $order = $this->findOrderFromInvoice($invoice);
         if ($order === null || $order->hasInvoices()) {
+            return;
+        }
+        if (OrderMeta::currencySupported($order)
+            && !Settlement::webhookTokenMatches(
+                $invoice['settlementToken'] ?? '',
+                OrderMeta::settlementToken($order),
+            )
+        ) {
+            $order->setState(Order::STATE_HOLDED);
+            $holdStatus = $order->getConfig()->getStateDefaultStatus(Order::STATE_HOLDED) ?: 'holded';
+            $order->setStatus($holdStatus);
+            $order->addCommentToStatusHistory(__('Autlantic invoice.paid held: token_mismatch.'));
+            $this->orderRepository->save($order);
+
             return;
         }
         if ($invoiceId !== '') {

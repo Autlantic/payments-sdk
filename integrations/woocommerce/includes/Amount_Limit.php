@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Merchant USDC ceiling from hosted GET /v1/account, cached for checkout.
+ * Merchant amount ceiling from hosted GET /v1/account, cached for checkout.
  */
 final class Amount_Limit
 {
@@ -80,11 +80,14 @@ final class Amount_Limit
         return $max;
     }
 
-    public static function checkout_notice_text(float $max): string
+    public static function checkout_notice_text(float $max, ?string $token = null): string
     {
+        $token ??= Order_Meta::store_settlement_token();
+
         return sprintf(
-            /* translators: %s: USDC amount */
-            __('USDC payments are available up to %s USDC for this store.', 'autlantic-billing-for-woocommerce'),
+            /* translators: 1: USDC or EURC, 2: amount */
+            __('%1$s payments are available up to %2$s %1$s for this store.', 'autlantic-billing-for-woocommerce'),
+            $token,
             number_format_i18n($max, 0),
         );
     }
@@ -126,6 +129,9 @@ final class Amount_Limit
     {
         $gateway = Client_Factory::gateway();
         if (!$gateway instanceof Gateway || $gateway->enabled !== 'yes') {
+            return null;
+        }
+        if (!Order_Meta::store_currency_supported()) {
             return null;
         }
 

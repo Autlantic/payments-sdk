@@ -99,6 +99,38 @@ $storeManager = $om->get(StoreManagerInterface::class);
 $store = $storeManager->getStore();
 $storeId = (int) $store->getId();
 
+$requestedCurrency = strtoupper(trim((string) (getenv('MAGE_E2E_CURRENCY') ?: 'USD')));
+if (!in_array($requestedCurrency, ['USD', 'EUR'], true)) {
+    fail('MAGE_E2E_CURRENCY must be USD or EUR');
+}
+$originalCurrency = (string) $store->getCurrentCurrencyCode();
+$allowCurrencies = $requestedCurrency === 'EUR' ? 'USD,EUR' : 'USD';
+$configWriter->save('currency/options/allow', $allowCurrencies);
+$configWriter->save('currency/options/default', $requestedCurrency);
+$configWriter->save('currency/options/allow', $allowCurrencies, 'stores', $storeId);
+$configWriter->save('currency/options/default', $requestedCurrency, 'stores', $storeId);
+$om->get(\Magento\Framework\App\Cache\TypeListInterface::class)->cleanType('config');
+$om->get(\Magento\Framework\App\Config\ReinitableConfigInterface::class)->reinit();
+$storeManager->reinitStores();
+$store = $storeManager->getStore($storeId);
+$store->setCurrentCurrencyCode($requestedCurrency);
+$configuredDefault = (string) $om->get(\Magento\Framework\App\Config\ScopeConfigInterface::class)
+    ->getValue('currency/options/default', \Magento\Store\Model\ScopeInterface::SCOPE_STORE, $storeId);
+if ($store->getCurrentCurrencyCode() !== $requestedCurrency) {
+    fail(
+        'store currency did not switch to ' . $requestedCurrency
+        . ' got ' . $store->getCurrentCurrencyCode()
+        . ' allow=' . implode(',', $store->getAvailableCurrencyCodes())
+        . ' configured=' . $configuredDefault,
+    );
+}
+register_shutdown_function(static function () use ($configWriter, $originalCurrency, $om): void {
+    $configWriter->save('currency/options/default', $originalCurrency !== '' ? $originalCurrency : 'USD');
+    $configWriter->save('currency/options/allow', 'USD');
+    $om->get(\Magento\Framework\App\Cache\TypeListInterface::class)->cleanType('config');
+});
+pass('store currency ' . $requestedCurrency);
+
 if (!$config->isActive($storeId) || $config->getApiKey($storeId) === '') {
     fail('Autlantic not active or API key missing after save');
 }
@@ -139,8 +171,14 @@ $quoteFactory = $om->get(QuoteFactory::class);
 $quoteRepo = $om->get(CartRepositoryInterface::class);
 $cartManagement = $om->get(CartManagementInterface::class);
 
+$store = $storeManager->getStore();
+$store->setCurrentCurrencyCode($requestedCurrency);
 $quote = $quoteFactory->create();
 $quote->setStore($store);
+$quote->setBaseCurrencyCode($store->getBaseCurrencyCode());
+$quote->setQuoteCurrencyCode($requestedCurrency);
+$quote->setStoreCurrencyCode($requestedCurrency);
+$quote->setForcedCurrency($store->getCurrentCurrency());
 $quote->setCustomerEmail('autlantic-e2e@example.com');
 $quote->setCustomerIsGuest(true);
 $product = $productRepo->get($sku);
@@ -187,8 +225,18 @@ pass('placed Magento order #' . $order->getIncrementId() . ' id=' . $orderId);
 
 // Payment link (admin Redirect path) + real sandbox one-time payment for refundPayment.
 $amount = max(OrderMeta::amountUsdc($order), 1.0);
+$token = OrderMeta::settlementToken($order);
+$expectedToken = $requestedCurrency === 'EUR' ? 'EURC' : 'USDC';
+if ($token !== $expectedToken) {
+    fail(
+        "order settlement token expected {$expectedToken} got {$token}"
+        . " orderCurrency=" . $order->getOrderCurrencyCode()
+        . " storeCurrency=" . $store->getCurrentCurrencyCode(),
+    );
+}
 $linkBody = [
     'amountUsdc' => $amount,
+    'settlementToken' => $token,
     'merchantRefPrefix' => 'm2_' . $order->getIncrementId(),
     'description' => 'Magento E2E #' . $order->getIncrementId(),
     'maxUses' => 1,
@@ -210,7 +258,12 @@ $linkId = (string) ($paymentLink['id'] ?? '');
 if ($checkoutUrl === '' || $linkId === '') {
     fail('createPaymentLink missing url/id: ' . json_encode($created));
 }
+$createdToken = (string) ($paymentLink['settlementToken'] ?? '');
+if ($createdToken !== $token) {
+    fail("payment link settlementToken expected {$token} got {$createdToken}");
+}
 OrderMeta::set($order, OrderMeta::PAYMENT_LINK_ID, $linkId);
+OrderMeta::set($order, OrderMeta::SETTLEMENT_TOKEN, $token);
 OrderMeta::set($order, OrderMeta::CHECKOUT_URL, $checkoutUrl);
 OrderMeta::set($order, OrderMeta::MERCHANT_REF, 'm2_' . $order->getIncrementId());
 OrderMeta::set($order, OrderMeta::MODE, $billing->mode);
@@ -227,6 +280,7 @@ $payCreated = $billing->createPayment([
     'merchantRef' => 'm2_' . $order->getIncrementId() . '_pay',
     'customerWallet' => '0x0000000000000000000000000000000000000001',
     'amountUsdc' => $amount,
+    'settlementToken' => $token,
     'successUrl' => 'https://example.com/autlantic-e2e/success',
     'cancelUrl' => 'https://example.com/autlantic-e2e/cancel',
     'metadata' => [
@@ -284,6 +338,7 @@ $rawEvent = json_encode([
             'txHash' => '0xe2e',
             'status' => 'paid',
             'amountUsdc' => $amount,
+            'settlementToken' => $token,
             'metadata' => [
                 'm2_order_id' => (string) $order->getEntityId(),
                 'paymentLinkId' => $linkId,

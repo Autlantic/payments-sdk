@@ -122,8 +122,10 @@ final class Admin_Tools
             $listed = $billing->listProducts();
             $products = is_array($listed['products'] ?? null) ? $listed['products'] : [];
 
+            $token = Order_Meta::store_settlement_token();
             $body = [
                 'amountUsdc' => 1.0,
+                'settlementToken' => $token,
                 'merchantRefPrefix' => 'woo_readiness_' . time(),
                 'description' => 'Autlantic WooCommerce readiness check',
                 'maxUses' => 1,
@@ -157,14 +159,15 @@ final class Admin_Tools
             Checkout_Errors::clear();
             wp_send_json_success([
                 'message' => sprintf(
-                    /* translators: 1: test or live, 2: product count, 3: USDC ceiling */
+                    /* translators: 1: test or live, 2: product count, 3: ceiling amount, 4: USDC or EURC */
                     __(
-                        'Ready (%1$s). API key ok, webhook secret set, billing account (payout wallet) ok. %2$d catalog products. USDC checkout up to %3$s.',
+                        'Ready (%1$s). API key ok, webhook secret set, billing account (payout wallet) ok. %2$d catalog products. %4$s checkout up to %3$s.',
                         'autlantic-billing-for-woocommerce',
                     ),
                     $billing->mode,
                     count($products),
                     number_format_i18n($max, 0),
+                    $token,
                 ),
             ]);
         } catch (AutlanticBillingException $e) {

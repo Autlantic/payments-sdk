@@ -6,6 +6,11 @@ import {
 } from "@autlantic/payments-recurring";
 import { Hono } from "hono";
 import { appBaseUrl, createBillingForShop } from "./lib/billing.js";
+import {
+  isSupportedStoreCurrency,
+  settlementTokenForStoreCurrency,
+  webhookTokenMatches,
+} from "./lib/settlement.js";
 import { maskSecret } from "./lib/crypto.js";
 import {
   addActivity,
@@ -369,9 +374,10 @@ app.post("/payment", async (c) => {
   if (!gid || !shopDomain) {
     return c.json({ error: "missing payment session id or shop" }, 400);
   }
-  if (!["USD", "USDC"].includes(currency)) {
-    return c.json({ error: "Autlantic only supports USD or USDC" }, 422);
+  if (!isSupportedStoreCurrency(currency)) {
+    return c.json({ error: "Autlantic only supports USD, USDC, EUR, or EURC" }, 422);
   }
+  const settlementToken = settlementTokenForStoreCurrency(currency);
   const amountUsdc = Number(amount);
   if (!Number.isFinite(amountUsdc) || amountUsdc <= 0) {
     return c.json({ error: "invalid amount" }, 422);
@@ -396,6 +402,7 @@ app.post("/payment", async (c) => {
     const successUrl = `${appBaseUrl()}/payment/return?gid=${encodeURIComponent(gid)}`;
     const created = await billing.createPaymentLink({
       amountUsdc,
+      settlementToken,
       merchantRefPrefix: `shop_${gid.replace(/[^a-zA-Z0-9]/g, "").slice(-24)}`,
       description: `Shopify payment ${gid}`,
       maxUses: 1,
@@ -631,6 +638,20 @@ async function handlePaymentPaid(
   if (!session) return;
   if (normalizeShopDomain(session.shopDomain) !== normalizeShopDomain(expectedShop)) {
     throw new Error("Webhook shop does not match payment session shop");
+  }
+  const expectedToken = settlementTokenForStoreCurrency(session.currency);
+  if (!webhookTokenMatches(payment.settlementToken, expectedToken)) {
+    const shopForReject = await getShop(session.shopDomain);
+    if (shopForReject?.accessToken) {
+      await paymentSessionReject({
+        shopDomain: session.shopDomain,
+        accessToken: shopForReject.accessToken,
+        gid: session.gid,
+        reasonMessage: "Autlantic token_mismatch",
+      });
+    }
+    await markSession(session.gid, "rejected", { lastError: "token_mismatch" });
+    return;
   }
   const shop = await getShop(session.shopDomain);
   if (!shop?.accessToken) {

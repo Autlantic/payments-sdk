@@ -131,7 +131,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"merchantRef\": \"pay_{{$timestamp}}\",\n  \"customerWallet\": \"{{customerWallet}}\",\n  \"payoutAddressEvm\": \"{{payoutAddressEvm}}\",\n  \"amountUsdc\": 15\n}"
+              "raw": "{\n  \"merchantRef\": \"pay_{{$timestamp}}\",\n  \"customerWallet\": \"{{customerWallet}}\",\n  \"payoutAddressEvm\": \"{{payoutAddressEvm}}\",\n  \"amountUsdc\": 15,\n  \"settlementToken\": \"USDC\"\n}"
             },
             "url": "{{baseUrl}}/v1/payments"
           }
@@ -172,7 +172,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"merchantRefPrefix\": \"invoice\",\n  \"payoutAddressEvm\": \"{{payoutAddressEvm}}\",\n  \"amountUsdc\": 42,\n  \"description\": \"Consulting\",\n  \"maxUses\": 1,\n  \"collectEmail\": true,\n  \"collectName\": true\n}"
+              "raw": "{\n  \"merchantRefPrefix\": \"invoice\",\n  \"payoutAddressEvm\": \"{{payoutAddressEvm}}\",\n  \"amountUsdc\": 42,\n  \"settlementToken\": \"USDC\",\n  \"description\": \"Consulting\",\n  \"maxUses\": 1,\n  \"collectEmail\": true,\n  \"collectName\": true\n}"
             },
             "url": "{{baseUrl}}/v1/payment-links"
           }

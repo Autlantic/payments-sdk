@@ -3,7 +3,7 @@
 Official Autlantic Billing **server client** for PHP.
 Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) · [Languages](/guide/languages).
 
-**USDC on Base** · secrets server-only.
+**USDC or EURC on Base** · secrets server-only.
 
 ```bash
 composer require autlantic/billing
@@ -52,6 +52,7 @@ Hosted mode only. Pins `Autlantic-Version: 2026-01-01`. Idempotent POSTs and ret
 | Method | Description |
 |--------|-------------|
 | `getAccount()` | Merchant KYC status and `maxAmountUsdc` (**0.1.2+**) |
+| `Settlement` | Store-currency mapping: USD/USDC → USDC, EUR/EURC → EURC (**0.1.3**, unreleased on Packagist) |
 | `listProducts()` | Catalog |
 | `createSubscription($body)` | Incomplete subscription + checkout URL (optional `intervalCount`) |
 | `getSubscription($id)` | Fetch |

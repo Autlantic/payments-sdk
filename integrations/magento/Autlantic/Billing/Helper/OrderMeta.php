@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Autlantic\Magento\Helper;
 
+use Autlantic\Billing\Settlement;
 use Magento\Sales\Api\Data\OrderInterface;
 
 final class OrderMeta
@@ -16,8 +17,9 @@ final class OrderMeta
     public const MERCHANT_REF = 'autlantic_merchant_ref';
     public const MODE = 'autlantic_mode';
     public const INVOICE_ID = 'autlantic_invoice_id';
-    /** Amount USDC used when the payment link was created (reuse / match). */
+    /** Amount used when the payment link was created (reuse / match). Hosted field remains amountUsdc. */
     public const LINK_AMOUNT = 'autlantic_link_amount';
+    public const SETTLEMENT_TOKEN = 'autlantic_settlement_token';
 
     public static function set(OrderInterface $order, string $key, string $value): void
     {
@@ -45,8 +47,16 @@ final class OrderMeta
 
     public static function currencySupported(OrderInterface $order): bool
     {
-        $currency = strtoupper((string) $order->getOrderCurrencyCode());
+        return Settlement::isSupportedStoreCurrency($order->getOrderCurrencyCode());
+    }
 
-        return in_array($currency, ['USD', 'USDC'], true);
+    public static function settlementToken(OrderInterface $order): string
+    {
+        return Settlement::settlementTokenForStoreCurrency($order->getOrderCurrencyCode());
+    }
+
+    public static function currencyCodeSupported(mixed $currency): bool
+    {
+        return Settlement::isSupportedStoreCurrency($currency);
     }
 }

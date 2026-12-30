@@ -85,8 +85,7 @@ class PaymentMethod extends AbstractMethod
         }
 
         if ($quote !== null) {
-            $currency = strtoupper((string) $quote->getQuoteCurrencyCode());
-            if (!in_array($currency, ['USD', 'USDC'], true)) {
+            if (!OrderMeta::currencyCodeSupported($quote->getQuoteCurrencyCode())) {
                 return false;
             }
         }
@@ -126,7 +125,7 @@ class PaymentMethod extends AbstractMethod
                 $billing->refundInvoice($invoiceId, $body !== [] ? $body : null);
                 $this->orderIndex->remember('invoice', $invoiceId, (int) $order->getEntityId());
                 $order->addCommentToStatusHistory(__(
-                    'Autlantic refund requested for invoice %1 (%2 USDC).',
+                    'Autlantic refund requested for invoice %1 (%2).',
                     $invoiceId,
                     (string) $amount,
                 ));
@@ -134,7 +133,7 @@ class PaymentMethod extends AbstractMethod
                 $billing->refundPayment($paymentId, $body !== [] ? $body : null);
                 $this->orderIndex->remember('payment', $paymentId, (int) $order->getEntityId());
                 $order->addCommentToStatusHistory(__(
-                    'Autlantic refund requested for payment %1 (%2 USDC).',
+                    'Autlantic refund requested for payment %1 (%2).',
                     $paymentId,
                     (string) $amount,
                 ));

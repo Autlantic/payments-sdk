@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Autlantic\Magento\Controller\Adminhtml\System\Config;
 
 use Autlantic\Billing\AutlanticBillingException;
+use Autlantic\Billing\Settlement;
 use Autlantic\Magento\Helper\CheckoutErrors;
 use Autlantic\Magento\Helper\ClientFactory;
 use Autlantic\Magento\Helper\Config;
+use Autlantic\Magento\Helper\OrderMeta;
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Framework\Controller\Result\JsonFactory;
@@ -56,9 +58,20 @@ class TestConnection extends Action
             $listed = $billing->listProducts();
             $products = is_array($listed['products'] ?? null) ? $listed['products'] : [];
 
-            // Prove payout wallet path like Woo readiness: create + disable a $1 link.
+            $store = $this->storeManager->getStore($sid);
+            $currency = (string) $store->getCurrentCurrencyCode();
+            if (!OrderMeta::currencyCodeSupported($currency)) {
+                throw new AutlanticBillingException(
+                    'Autlantic Billing supports USD, USDC, EUR, or EURC store currency.',
+                    'configuration',
+                );
+            }
+            $token = Settlement::settlementTokenForStoreCurrency($currency);
+
+            // Prove payout wallet path like Woo readiness: create + disable a 1-unit link.
             $body = [
                 'amountUsdc' => 1,
+                'settlementToken' => $token,
                 'merchantRefPrefix' => 'm2_readiness_' . time(),
                 'description' => 'Autlantic Magento readiness check',
                 'maxUses' => 1,
@@ -84,9 +97,10 @@ class TestConnection extends Action
             return $result->setData([
                 'success' => true,
                 'message' => (string) __(
-                    'Ready (%1). Key, webhook secret, and payout path OK. %2 catalog products.',
+                    'Ready (%1). Key, webhook secret, and payout path OK. %2 catalog products. %3 checkout.',
                     $mode,
                     count($products),
+                    $token,
                 ),
             ]);
         } catch (AutlanticBillingException $e) {

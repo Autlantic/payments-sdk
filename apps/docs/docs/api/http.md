@@ -103,7 +103,7 @@ Billing is the coupon source of truth for portal and Autlantic creator UI. Hoste
 }
 ```
 
-Or pass a catalog `priceId` with interval `"once"` instead of `amountUsdc`. Response includes `paymentLink` and `url` (`/checkout/link/:id`). Encode `url` as a QR for in-person or shareable pay.
+Or pass a catalog `priceId` with interval `"once"` instead of `amountUsdc`. Optional `settlementToken` is `USDC` or `EURC` (omitted defaults to USDC). Unknown values such as `GBP` return 400. Response includes `paymentLink` and `url` (`/checkout/link/:id`). Encode `url` as a QR for in-person or shareable pay.
 
 ## Idempotency
 

@@ -5,7 +5,7 @@
 <h1 align="center">Autlantic Billing for Magento 2</h1>
 
 <p align="center">
-  <strong>USDC payments on Base</strong><br />
+  <strong>USDC or EURC payments on Base</strong><br />
   Official Magento payment method: single-use payment links, hosted checkout, signed webhooks, and invoice refunds.
 </p>
 
@@ -18,9 +18,9 @@
 
 ---
 
-Part of [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk). Composer package `autlantic/module-billing` **1.1.2** · Magento module `Autlantic_Magento`. Uses [`autlantic/billing`](../../sdks/php).
+Part of [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk). Composer package `autlantic/module-billing` **1.1.3** · Magento module `Autlantic_Magento`. Uses [`autlantic/billing`](../../sdks/php).
 
-USDC settles to your merchant payout wallet. Autlantic does not custody checkout funds.
+USD/USDC settle USDC. EUR/EURC settle EURC. Funds settle to your merchant payout wallet. Autlantic does not custody checkout funds.
 
 ## Why this module
 
@@ -38,7 +38,7 @@ bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
-Package: [`autlantic/module-billing`](https://packagist.org/packages/autlantic/module-billing) **1.1.2** · depends on [`autlantic/billing`](https://packagist.org/packages/autlantic/billing) **^0.1.1**.
+Package: [`autlantic/module-billing`](https://packagist.org/packages/autlantic/module-billing) (published **1.1.2**; this tree is **1.1.3**) · depends on [`autlantic/billing`](https://packagist.org/packages/autlantic/billing) **^0.1.3**.
 
 **Fallback (VCS mirror)** if Packagist is unavailable:
 
@@ -58,7 +58,7 @@ bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
-Requires Magento Open Source / Adobe Commerce **2.4.6+**, PHP **8.1+** (`ext-curl`, `ext-json`, `ext-hash`). Store currency **USD** or **USDC**.
+Requires Magento Open Source / Adobe Commerce **2.4.6+**, PHP **8.1+** (`ext-curl`, `ext-json`, `ext-hash`). Store currency **USD**, **USDC**, **EUR**, or **EURC**.
 
 ## Quick start
 
@@ -105,6 +105,11 @@ php integrations/magento/bin/smoke.php
 On tag `integrations/magento/v*`, [`.github/workflows/sync-magento-mirror.yml`](../../.github/workflows/sync-magento-mirror.yml) syncs [magento-autlantic](https://github.com/Autlantic/magento-autlantic).
 
 ## Changelog
+
+### 1.1.3
+- EUR and EURC store currency settle EURC. Payment links send `settlementToken`.
+- Hold the order when `payment.paid` or `invoice.paid` settlementToken does not match.
+- Require PHP SDK **0.1.3** (`Settlement` helpers).
 
 ### 1.1.2
 - Require `autlantic/billing` **^0.1.1** (Packagist `refundPayment`)

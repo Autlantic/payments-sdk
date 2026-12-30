@@ -45,7 +45,7 @@ class Redirect implements HttpGetActionInterface
         $storeId = (int) $order->getStoreId();
 
         if (!OrderMeta::currencySupported($order)) {
-            $this->messageManager->addErrorMessage(__('Autlantic Billing only supports USD or USDC.'));
+            $this->messageManager->addErrorMessage(__('Autlantic Billing supports USD, USDC, EUR, or EURC.'));
 
             return $redirect->setPath('checkout/cart');
         }
@@ -65,10 +65,15 @@ class Redirect implements HttpGetActionInterface
         $storedAmount = OrderMeta::get($order, OrderMeta::LINK_AMOUNT);
         $amountUnchanged = $storedAmount !== ''
             && OrderMatch::amountMatches((float) $storedAmount, $amount);
+        $token = OrderMeta::settlementToken($order);
+        $storedToken = OrderMeta::get($order, OrderMeta::SETTLEMENT_TOKEN);
+        $tokenUnchanged = $storedToken === $token
+            || ($storedToken === '' && $token === \Autlantic\Billing\Settlement::TOKEN_USDC);
 
         if ($existingLinkId !== ''
             && $existingUrl !== ''
             && $amountUnchanged
+            && $tokenUnchanged
             && !$order->hasInvoices()
         ) {
             $this->clientFactory->log(
@@ -100,6 +105,7 @@ class Redirect implements HttpGetActionInterface
 
             $body = [
                 'amountUsdc' => $amount,
+                'settlementToken' => $token,
                 'merchantRefPrefix' => $merchantRefPrefix,
                 'description' => sprintf('Magento order #%s', $order->getIncrementId()),
                 'maxUses' => 1,
@@ -133,6 +139,7 @@ class Redirect implements HttpGetActionInterface
             OrderMeta::set($order, OrderMeta::MERCHANT_REF, $merchantRefPrefix);
             OrderMeta::set($order, OrderMeta::MODE, $billing->mode);
             OrderMeta::set($order, OrderMeta::LINK_AMOUNT, (string) $amount);
+            OrderMeta::set($order, OrderMeta::SETTLEMENT_TOKEN, $token);
             $this->orderIndex->remember('payment_link', $linkId, (int) $order->getEntityId());
 
             $order->setState(\Magento\Sales\Model\Order::STATE_PENDING_PAYMENT);
@@ -140,7 +147,7 @@ class Redirect implements HttpGetActionInterface
                 \Magento\Sales\Model\Order::STATE_PENDING_PAYMENT,
             );
             $order->setStatus($pendingStatus ?: 'pending');
-            $order->addCommentToStatusHistory(__('Awaiting USDC payment via Autlantic checkout.'));
+            $order->addCommentToStatusHistory(__('Awaiting %1 payment via Autlantic checkout.', $token));
             $this->orderRepository->save($order);
 
             $this->checkoutErrors->clear();

@@ -5,7 +5,7 @@
 <h1 align="center">Autlantic Billing — Integrations</h1>
 
 <p align="center">
-  <strong>USDC payments on Base</strong><br />
+  <strong>USDC or EURC payments on Base</strong><br />
   Official commerce plugins for WooCommerce, Magento 2, and Shopify.
 </p>
 
@@ -29,7 +29,7 @@ Part of [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk). Lan
 
 - One-time checkout uses single-use Autlantic **payment links** and hosted checkout
 - Webhooks use `x-autlantic-signature` and the portal endpoint secret
-- Store currency must be **USD** or **USDC**
+- Published Woo **1.1.8** and Magento **1.1.2** accept USD or USDC. Next builds (Woo **1.1.9**, Magento **1.1.3**, Shopify **1.1.3**) also accept EUR or EURC.
 - WooCommerce **1.1.5+** one-time refunds via `refundPayment` / `payment.refunded`; Magento credit memo still invoice-backed; invoice refunds apply where an Autlantic invoice id exists (Woo subscriptions path)
 
 Publishing / mirrors: [`sdks/PUBLISHING.md`](../sdks/PUBLISHING.md) · Docs: [Commerce plugins](https://docs.autlantic.com/guide/commerce).

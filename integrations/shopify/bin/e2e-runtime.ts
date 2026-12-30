@@ -75,7 +75,7 @@ async function main(): Promise<void> {
   process.env.TOKEN_ENCRYPTION_KEY ||= "shopify-e2e-encryption-key";
   process.env.SHOPIFY_API_SECRET ||= "shopify-e2e-api-secret";
   process.env.SHOPIFY_API_KEY ||= "shopify-e2e-api-key";
-  process.env.SHOPIFY_APP_URL = base;
+  process.env.SHOPIFY_APP_URL = "https://example.com";
   process.env.AUTLANTIC_SHOPIFY_E2E_STUB = "1";
   process.env.PORT = String(port);
   process.env.DATABASE_SSL = "false";
@@ -146,6 +146,65 @@ async function main(): Promise<void> {
       fail(`test-connection expected 302 tested=1 got ${testRes.status} ${loc}`);
     }
     pass("test-connection listProducts OK");
+
+    const gbpPay = await fetch(`${base}/payment`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Shopify-Shop-Domain": shop,
+      },
+      body: JSON.stringify({
+        id: "gid://shopify/PaymentSession/e2e-gbp",
+        amount: { value: "1.00", currency: "GBP" },
+      }),
+    });
+    if (gbpPay.status !== 422) {
+      fail(`GBP payment session expected 422 got ${gbpPay.status}`);
+    }
+    pass("GBP payment session rejected");
+
+    const eurGid = "gid://shopify/PaymentSession/e2e-eurc-1";
+    const eurPay = await fetch(`${base}/payment`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Shopify-Shop-Domain": shop,
+      },
+      body: JSON.stringify({
+        id: eurGid,
+        amount: { value: "1.00", currency: "EUR" },
+        payment_method: { data: { cancel_url: "https://example.com/cancel" } },
+      }),
+    });
+    const eurPayJson = (await eurPay.json()) as { redirect_url?: string; error?: string };
+    const eurCheckout = String(eurPayJson.redirect_url ?? "");
+    if (!eurPay.ok || !eurCheckout) {
+      fail(`EUR payment session failed: ${eurPay.status} ${JSON.stringify(eurPayJson)}`);
+    }
+    const eurLinkId = eurCheckout.split("/").filter(Boolean).pop() ?? "";
+    const eurStatus = await fetch(
+      `${apiUrl.replace(/\/$/, "")}/checkout/link/${encodeURIComponent(eurLinkId)}/status`,
+    );
+    const eurStatusJson = (await eurStatus.json()) as {
+      link?: { settlementToken?: string; amountUsdc?: number };
+    };
+    if (eurStatusJson.link?.settlementToken !== "EURC") {
+      fail(`EUR session expected EURC link got ${JSON.stringify(eurStatusJson.link)}`);
+    }
+    pass(`EUR payment session created EURC link ${eurLinkId}`);
+    const disableEur = await fetch(
+      `${apiUrl.replace(/\/$/, "")}/v1/payment-links/${encodeURIComponent(eurLinkId)}/disable`,
+      {
+        method: "POST",
+        headers: {
+          "x-autlantic-api-key": apiKey,
+          "Autlantic-Version": "2026-01-01",
+        },
+      },
+    );
+    if (!disableEur.ok) {
+      fail(`disable EURC proof link failed: ${disableEur.status}`);
+    }
 
     const gid = "gid://shopify/PaymentSession/e2e-runtime-1";
     await putSession({

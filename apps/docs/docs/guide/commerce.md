@@ -1,6 +1,6 @@
 # Commerce plugins
 
-Official store plugins for **USDC on Base** via the hosted Autlantic Billing API. They create single-use [payment links](/guide/payment-links), redirect buyers to hosted checkout, and mark orders paid from signed [webhooks](/guide/webhooks).
+Official store plugins for **USDC or EURC on Base** via the hosted Autlantic Billing API. They create single-use [payment links](/guide/payment-links), redirect buyers to hosted checkout, and mark orders paid from signed [webhooks](/guide/webhooks).
 
 | Platform | Status | Install | Source |
 |----------|--------|---------|--------|
@@ -8,7 +8,7 @@ Official store plugins for **USDC on Base** via the hosted Autlantic Billing API
 | **Magento 2** | Available (**1.1.2**) | Packagist [`autlantic/module-billing`](https://packagist.org/packages/autlantic/module-billing) | [`integrations/magento`](https://github.com/Autlantic/payments-sdk/tree/main/integrations/magento) · mirror [magento-autlantic](https://github.com/Autlantic/magento-autlantic) |
 | **Shopify** | Checkout **blocked (external)** on Payments Partner; custom wiring available | See [Shopify](#shopify) below | [`integrations/shopify`](https://github.com/Autlantic/payments-sdk/tree/main/integrations/shopify) · mirror [shopify-autlantic](https://github.com/Autlantic/shopify-autlantic) |
 
-Store currency must be **USD** or **USDC**. You need a merchant portal API key (`abk_test_…` / `abk_live_…`) and a webhook endpoint secret.
+Published WooCommerce **1.1.8** and Magento **1.1.2** accept **USD** or **USDC**. This repository’s next plugin builds (Woo **1.1.9**, Magento **1.1.3**, Shopify **1.1.3**) also accept **EUR** or **EURC**. USD and USDC settle USDC. EUR and EURC settle EURC. There is no FX conversion and no “pay with either token.” You need a merchant portal API key (`abk_test_…` / `abk_live_…`) and a webhook endpoint secret.
 
 ## Shared checkout flow
 
@@ -73,7 +73,7 @@ Source and deploy notes: [integrations/shopify](https://github.com/Autlantic/pay
 
 You can still accept Autlantic USDC for Shopify orders **without** the payments extension by using any [server SDK](/guide/languages) (or the HTTP API) next to Shopify:
 
-1. Create a single-use [payment link](/guide/payment-links) for the order amount (USD/USDC) with your merchant API key
+1. Create a single-use [payment link](/guide/payment-links) for the order amount with your merchant API key. Send `settlementToken: "EURC"` for EUR orders.
 2. Send the customer to the returned hosted checkout URL (email, draft order note, custom button, wholesale portal, etc.)
 3. Register a [webhook](/guide/webhooks) endpoint and verify `x-autlantic-signature`
 4. On `payment.paid`, mark the Shopify order paid / fulfill via the Shopify Admin API

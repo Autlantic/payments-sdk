@@ -8,6 +8,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { decryptSecret, encryptSecret, maskSecret } from "../src/lib/crypto.js";
 import {
+  settlementTokenForStoreCurrency,
+  webhookTokenMatches,
+} from "../src/lib/settlement.js";
+import {
   createCsrfToken,
   createShopSessionCookie,
   verifyCsrfToken,
@@ -97,6 +101,26 @@ if (verifyShopifyQueryHmac(params)) {
 // Settings + refund surface must stay present for admin diagnostics.
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const indexSrc = readFileSync(join(root, "src/index.ts"), "utf8");
+if (settlementTokenForStoreCurrency("EUR") !== "EURC") {
+  console.error("smoke failed: EUR must settle EURC");
+  process.exit(1);
+}
+if (settlementTokenForStoreCurrency("USD") !== "USDC") {
+  console.error("smoke failed: USD must settle USDC");
+  process.exit(1);
+}
+if (!webhookTokenMatches("", "EURC") || webhookTokenMatches("USDC", "EURC")) {
+  console.error("smoke failed: webhook token match");
+  process.exit(1);
+}
+try {
+  settlementTokenForStoreCurrency("GBP");
+  console.error("smoke failed: GBP must be rejected");
+  process.exit(1);
+} catch {
+  /* expected */
+}
+
 for (const needle of [
   "/app/test-connection",
   "listProducts",
@@ -105,6 +129,7 @@ for (const needle of [
   "payment.refunded",
   "Recent activity",
   "Readiness",
+  "settlementToken",
 ]) {
   if (!indexSrc.includes(needle)) {
     console.error(`smoke failed: settings/refund surface missing ${needle}`);

@@ -1,9 +1,9 @@
 {
   "name": "autlantic/module-billing",
-  "description": "Autlantic Billing payment method for Magento 2 (USDC on Base)",
+  "description": "Autlantic Billing payment method for Magento 2 (USDC or EURC on Base)",
   "type": "magento2-module",
   "license": "MIT",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "authors": [
     {
       "name": "Autlantic Limited",
@@ -13,7 +13,7 @@
   ],
   "require": {
     "php": ">=8.1",
-    "autlantic/billing": "^0.1.1",
+    "autlantic/billing": "^0.1.3",
     "magento/framework": "*",
     "magento/module-payment": "*",
     "magento/module-checkout": "*",

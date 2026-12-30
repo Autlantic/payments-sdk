@@ -57,6 +57,7 @@ curl -X POST "$AUTLANTIC_BILLING_API_URL/v1/payment-links" \
   -H "Content-Type: application/json" \
   -d '{
     "amountUsdc": 42,
+    "settlementToken": "USDC",
     "merchantRefPrefix": "invoice",
     "description": "Consulting",
     "payoutAddressEvm": "0x…",

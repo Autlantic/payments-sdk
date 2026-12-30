@@ -8,8 +8,12 @@ declare(strict_types=1);
  */
 
 $root = dirname(__DIR__);
+$sdk = dirname(__DIR__, 3) . '/sdks/php/src';
+require $sdk . '/AutlanticBillingException.php';
+require $sdk . '/Settlement.php';
 require $root . '/Autlantic/Billing/Helper/OrderMatch.php';
 
+use Autlantic\Billing\Settlement;
 use Autlantic\Magento\Helper\OrderMatch;
 
 function ok(string $name): void
@@ -106,5 +110,26 @@ if (($paidBad['ok'] ?? false) === true) {
     fail('payment_paid amount', 'should fail');
 }
 ok('payment_paid amount fail');
+
+if (Settlement::settlementTokenForStoreCurrency('EUR') !== 'EURC') {
+    fail('eur mapping', 'EUR must settle EURC');
+}
+ok('EUR maps to EURC');
+if (Settlement::settlementTokenForStoreCurrency('USD') !== 'USDC') {
+    fail('usd mapping', 'USD must settle USDC');
+}
+ok('USD maps to USDC');
+if (Settlement::isSupportedStoreCurrency('GBP')) {
+    fail('gbp', 'GBP must stay unsupported');
+}
+ok('GBP unsupported');
+if (!Settlement::webhookTokenMatches('', 'EURC')) {
+    fail('omitted token', 'omitted webhook token must be allowed');
+}
+ok('omitted webhook token allowed');
+if (Settlement::webhookTokenMatches('USDC', 'EURC')) {
+    fail('token mismatch', 'USDC must not match EURC');
+}
+ok('token mismatch rejected');
 
 echo "unit ok\n";
