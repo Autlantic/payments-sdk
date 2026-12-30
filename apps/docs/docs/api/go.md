@@ -6,10 +6,10 @@ Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) 
 **USDC or EURC on Base** · secrets server-only.
 
 ```bash
-go get github.com/Autlantic/payments-sdk/sdks/go@v0.1.1
+go get github.com/Autlantic/payments-sdk/sdks/go@v0.1.2
 ```
 
-Source: [`sdks/go`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/go) · tag `sdks/go/v0.1.1` (consume as `@v0.1.1`). `GetAccount()` ships in **v0.1.2**.
+Source: [`sdks/go`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/go) · tag `sdks/go/v0.1.2` (consume as `@v0.1.2`). Includes `GetAccount()`.
 
 ## Quick start
 

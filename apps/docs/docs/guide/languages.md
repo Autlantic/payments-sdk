@@ -9,7 +9,7 @@ Autlantic Billing is **one hosted API** for **USDC or EURC on Base**. Official S
 | **Hosted HTTP API** | Available | [OpenAPI](/api/openapi) · `https://billing.autlantic.com` | Server API key |
 | **Node.js / TypeScript** | Available | [`@autlantic/payments-recurring`](https://www.npmjs.com/package/@autlantic/payments-recurring) **0.3.27** | Server only |
 | **Python** | Available | [`autlantic-billing`](https://pypi.org/project/autlantic-billing/) **0.1.1** on PyPI (`get_account` in **0.1.2**) | Server only |
-| **Go** | Available | [`github.com/Autlantic/payments-sdk/sdks/go`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/go) tag `sdks/go/v0.1.1` (`GetAccount` in **v0.1.2**) | Server only |
+| **Go** | Available | [`github.com/Autlantic/payments-sdk/sdks/go`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/go) tag `sdks/go/v0.1.2` | Server only |
 | **PHP** | Available on Packagist | [`autlantic/billing`](https://packagist.org/packages/autlantic/billing) **0.1.3** | Server only |
 | **Java** | Available on Maven Central | [`com.autlantic:billing`](https://central.sonatype.com/artifact/com.autlantic/billing) **0.1.2** (`getAccount` in **0.1.3**) | Server only |
 | **.NET** | Available on NuGet | [`Autlantic.Billing`](https://www.nuget.org/packages/Autlantic.Billing) **0.1.1** (`GetAccount` in **0.1.2**) | Server only |
