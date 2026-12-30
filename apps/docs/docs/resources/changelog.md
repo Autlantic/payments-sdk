@@ -2,9 +2,8 @@
 
 ## Node SDK 0.3.27 - hosted getAccount
 
-- `@autlantic/payments-recurring` **0.3.27** adds `getAccount()` for `GET /v1/account` (`kycStatus`, `maxAmountUsdc`)
+- `@autlantic/payments-recurring` **0.3.27** on npm adds `getAccount()` for `GET /v1/account` (`kycStatus`, `maxAmountUsdc`)
 - SDK version header matches the package version
-- npm publish is pending
 
 ## Commerce EURC: Woo 1.1.9, Magento 1.1.3, Shopify 1.1.3, PHP 0.1.3
 

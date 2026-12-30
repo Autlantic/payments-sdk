@@ -5,7 +5,7 @@ Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) 
 
 **USDC or EURC on Base** · secrets server-only.
 
-[`@autlantic/payments-recurring`](https://www.npmjs.com/package/@autlantic/payments-recurring) **0.3.26** on npm (engine **0.3.30** / core **0.2.15** on the hosted stack). Includes `settlementToken` (`USDC` or `EURC`), `refundPayment`, `intervalCount` on create, and platform connected-merchant methods. `getAccount()` is in **0.3.27**. Do not use **0.3.23** (broken workspace deps).
+[`@autlantic/payments-recurring`](https://www.npmjs.com/package/@autlantic/payments-recurring) **0.3.27** on npm (engine **0.3.30** / core **0.2.15** on the hosted stack). Includes `settlementToken` (`USDC` or `EURC`), `getAccount()`, `refundPayment`, `intervalCount` on create, and platform connected-merchant methods. Do not use **0.3.23** (broken workspace deps).
 
 ## Test vs Live
 
