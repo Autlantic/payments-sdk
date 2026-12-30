@@ -27,7 +27,7 @@ Same Billing API as Node: create subscriptions, one-time payments, and shareable
 go get github.com/Autlantic/payments-sdk/sdks/go@v0.1.1
 ```
 
-Module path: `github.com/Autlantic/payments-sdk/sdks/go` · tag `sdks/go/v0.1.1` (consume as `@v0.1.1`).
+Module path: `github.com/Autlantic/payments-sdk/sdks/go` · tag `sdks/go/v0.1.1` (consume as `@v0.1.1`). `GetAccount()` ships in **v0.1.2**.
 
 ## Quick start
 

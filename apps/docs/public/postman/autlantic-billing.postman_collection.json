@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "autlantic-billing-0-3-2",
     "name": "Autlantic Billing API",
-    "description": "USDC subscriptions, one-time payments, and payment links on Base.\n\n1. Set `baseUrl` (default production).\n2. Set `apiKey` from the merchant portal (Test or Live).\n3. Optional: set `merchantId` / wallets for create calls.\n\nOpenAPI: https://docs.autlantic.com/openapi.yaml",
+    "description": "USDC or EURC subscriptions, one-time payments, and payment links on Base.\n\n1. Set `baseUrl` (default production).\n2. Set `apiKey` from the merchant portal (Test or Live).\n3. Optional: set `merchantId` / wallets for create calls.\n\nOpenAPI: https://docs.autlantic.com/openapi.yaml",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "version": "0.3.3"
   },
@@ -25,6 +25,19 @@
     ]
   },
   "item": [
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "Get account",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/v1/account"
+          }
+        }
+      ]
+    },
     {
       "name": "Catalog",
       "item": [

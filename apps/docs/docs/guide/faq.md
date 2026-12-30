@@ -38,7 +38,7 @@ No. Any stack can call the [Hosted HTTP API](/api/http). Use:
 
 ## How do renewals work?
 
-After activation, the mandate lets scheduled vault charges settle USDC from the customer wallet to your payout wallet. Autlantic’s billing worker submits those charges on schedule. Failures set `invoice.failureCode`, retry per [Retries](/guide/retries), and may move the subscription to `past_due`. You get `invoice.payment_failed` webhooks to message the member.
+After activation, the mandate lets scheduled vault charges settle USDC or EURC from the customer wallet to your payout wallet. Autlantic’s billing worker submits those charges on schedule. Failures set `invoice.failureCode`, retry per [Retries](/guide/retries), and may move the subscription to `past_due`. You get `invoice.payment_failed` webhooks to message the member.
 
 ## What about taxes, multi-currency, and disputes?
 

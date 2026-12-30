@@ -9,7 +9,7 @@ Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) 
 go get github.com/Autlantic/payments-sdk/sdks/go@v0.1.1
 ```
 
-Source: [`sdks/go`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/go) · tag `sdks/go/v0.1.1` (consume as `@v0.1.1`)
+Source: [`sdks/go`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/go) · tag `sdks/go/v0.1.1` (consume as `@v0.1.1`). `GetAccount()` ships in **v0.1.2**.
 
 ## Quick start
 
@@ -44,6 +44,7 @@ Hosted mode only. Pins `Autlantic-Version: 2026-01-01`. Idempotent POSTs and ret
 
 | Method | Description |
 |--------|-------------|
+| `GetAccount()` | Merchant KYC status and `maxAmountUsdc` (**v0.1.2+**) |
 | `ListProducts()` | Catalog |
 | `CreateSubscription(body)` | Incomplete subscription + checkout URL |
 | `GetSubscription(id)` | Fetch |

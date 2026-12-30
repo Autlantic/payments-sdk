@@ -1,5 +1,10 @@
 # Changelog
 
+## Language SDKs - hosted getAccount
+
+- Source for Python `autlantic-billing` **0.1.2**, Go `sdks/go` **v0.1.2**, Java `com.autlantic:billing` **0.1.3**, and .NET `Autlantic.Billing` **0.1.2** adds `getAccount` / `GetAccount` for `GET /v1/account` (`kycStatus`, `maxAmountUsdc`). Publish those versions before merchants install them.
+- The same numeric ceiling applies to USDC or EURC amounts
+
 ## Node SDK 0.3.27 - hosted getAccount
 
 - `@autlantic/payments-recurring` **0.3.27** on npm adds `getAccount()` for `GET /v1/account` (`kycStatus`, `maxAmountUsdc`)

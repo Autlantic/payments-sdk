@@ -27,12 +27,12 @@ export function featuresFromProduct(
   }
 
   if (interval === "once") {
-    return ["Pay once", "No renewals", "USDC on Base"];
+    return ["Pay once", "No renewals", "USDC or EURC on Base"];
   }
   if (interval === "year") {
-    return ["Billed yearly", "Cancel anytime", "USDC on Base"];
+    return ["Billed yearly", "Cancel anytime", "USDC or EURC on Base"];
   }
-  return ["Billed monthly", "Cancel anytime", "USDC on Base"];
+  return ["Billed monthly", "Cancel anytime", "USDC or EURC on Base"];
 }
 
 /** Card description: portal text, else a short interval default (no jargon). */
@@ -42,9 +42,9 @@ export function descriptionFromProduct(
 ): string {
   const text = product.description?.trim();
   if (text) return text;
-  if (interval === "once") return "Single USDC payment. No mandate.";
-  if (interval === "year") return "Billed yearly in USDC.";
-  return "Billed monthly in USDC.";
+  if (interval === "once") return "Single USDC or EURC payment. No mandate.";
+  if (interval === "year") return "Billed yearly in USDC or EURC.";
+  return "Billed monthly in USDC or EURC.";
 }
 
 /** Display name when a product has multiple active prices of the same kind. */
@@ -59,4 +59,11 @@ export function catalogDisplayName(
 
 export function formatUsdc(amount: number): string {
   return amount.toFixed(2);
+}
+
+/** Missing settlementToken on legacy rows is USDC. */
+export function settlementTokenOf(
+  value?: string | null,
+): "USDC" | "EURC" {
+  return value === "EURC" ? "EURC" : "USDC";
 }

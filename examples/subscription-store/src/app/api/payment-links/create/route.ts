@@ -46,7 +46,7 @@ export async function POST(req: Request) {
           productName = product.name;
           description =
             description ||
-            `${product.name} · $${price.amountUsdc} USDC`;
+            `${product.name} · $${price.amountUsdc} ${price.settlementToken === "EURC" ? "EURC" : "USDC"}`;
           matched = true;
           break;
         }
@@ -100,7 +100,7 @@ export async function POST(req: Request) {
       ...(hosted && priceId
         ? { priceId, amountUsdc }
         : { amountUsdc }),
-      description: description || `Payment link · $${amountUsdc} USDC`,
+      description: description || `Payment link · $${amountUsdc} USDC or EURC`,
       maxUses,
       expiresAt,
       metadata: {

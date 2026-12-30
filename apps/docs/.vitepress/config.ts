@@ -96,7 +96,7 @@ export default withMermaid(
     },
     title: "Autlantic Billing",
     description:
-      "USDC payments on Base. Recurring subscriptions, one-time payments, payment links, hosted API, and webhooks for Autlantic Payments.",
+      "USDC or EURC payments on Base. Recurring subscriptions, one-time payments, payment links, hosted API, and webhooks for Autlantic Payments.",
     lang: "en-US",
     cleanUrls: true,
     lastUpdated: true,

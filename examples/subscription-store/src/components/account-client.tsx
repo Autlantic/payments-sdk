@@ -1,7 +1,7 @@
 "use client";
 
 import { ModeBadge } from "@/components/mode-badge";
-import { formatUsdc } from "@/lib/catalog";
+import { formatUsdc, settlementTokenOf } from "@/lib/catalog";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -11,6 +11,7 @@ type AccountPayload = {
     status: string;
     walletAddress: string;
     amountUsdc: number;
+    settlementToken?: string | null;
     interval: string;
     currentPeriodEnd: string;
     cancelAtPeriodEnd?: boolean;
@@ -20,6 +21,7 @@ type AccountPayload = {
     id: string;
     status: string;
     amountUsdc: number;
+    settlementToken?: string | null;
     dueAt: string;
     txHash?: string | null;
   }>;
@@ -118,7 +120,8 @@ export function AccountClient({ initialId }: { initialId?: string }) {
             {data.subscription.status}
           </h2>
           <p className="hint">
-            ${formatUsdc(data.subscription.amountUsdc)} USDC / {data.subscription.interval}
+            ${formatUsdc(data.subscription.amountUsdc)}{" "}
+            {settlementTokenOf(data.subscription.settlementToken)} / {data.subscription.interval}
             {data.subscription.cancelAtPeriodEnd ? " · cancels at period end" : ""}
           </p>
           <p className="mono">{data.subscription.walletAddress}</p>
@@ -168,7 +171,10 @@ export function AccountClient({ initialId }: { initialId?: string }) {
                 {data.invoices.map((inv) => (
                   <tr key={inv.id}>
                     <td>{inv.status}</td>
-                    <td>${formatUsdc(inv.amountUsdc)} USDC</td>
+                    <td>
+                      ${formatUsdc(inv.amountUsdc)}{" "}
+                      {settlementTokenOf(inv.settlementToken ?? data.subscription.settlementToken)}
+                    </td>
                     <td>{new Date(inv.dueAt).toLocaleString()}</td>
                     <td className="mono">{inv.id}</td>
                   </tr>

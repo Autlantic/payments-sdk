@@ -3,7 +3,7 @@ import { verifyUsdcPassPaymentFromTxHash } from "@autlantic/chain-evm";
 import { NextResponse } from "next/server";
 
 /**
- * Verify an on-chain USDC transfer against the payment intent.
+ * Verify an on-chain USDC or EURC transfer against the payment intent.
  * Requires an RPC-capable environment (live / hosted).
  */
 export async function POST(req: Request) {

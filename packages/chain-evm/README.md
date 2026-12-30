@@ -5,7 +5,7 @@
 <h1 align="center">@autlantic/chain-evm</h1>
 
 <p align="center">
-  Base network helpers for Autlantic USDC billing (recurring vault + one-time UsdcPass).
+  Base network helpers for Autlantic USDC or EURC billing (recurring vault + one-time token transfer).
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 ---
 
-Addresses, amount conversion, allowance/vault calldata, **UsdcPass** transfer verification, and relayer helpers used by the Autlantic Billing stack. Relayer helpers are for gas sponsorship and transaction submission; they are not used to custody USDC balances.
+Addresses, amount conversion, allowance/vault calldata, **UsdcPass** transfer verification, and relayer helpers used by the Autlantic Billing stack. Relayer helpers are for gas sponsorship and transaction submission; they are not used to custody USDC or EURC balances.
 
 ## Install
 
@@ -24,11 +24,11 @@ Addresses, amount conversion, allowance/vault calldata, **UsdcPass** transfer ve
 npm install @autlantic/chain-evm
 ```
 
-Most integrators only need [`@autlantic/payments-recurring`](https://www.npmjs.com/package/@autlantic/payments-recurring). Use this package directly when you need lower-level Base / USDC utilities.
+Most integrators only need [`@autlantic/payments-recurring`](https://www.npmjs.com/package/@autlantic/payments-recurring). Use this package directly when you need lower-level Base / USDC or EURC utilities.
 
 ## UsdcPass (one-time transfer)
 
-For a single USDC payment (no vault mandate):
+For a single USDC or EURC payment (no vault mandate):
 
 ```ts
 import {

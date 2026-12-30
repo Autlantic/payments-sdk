@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Autlantic Billing SDK documentation (docs.autlantic.com). USDC on Base",
+  "description": "Autlantic Billing SDK documentation (docs.autlantic.com). USDC or EURC on Base",
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",

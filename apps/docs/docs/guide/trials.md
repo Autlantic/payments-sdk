@@ -1,6 +1,6 @@
 # Subscription trials
 
-Connect the customer wallet (mandate) up front. Grant access during a free trial. **Charge the first USDC invoice after `trialDays`.** Cancel during the trial collects **$0**.
+Connect the customer wallet (mandate) up front. Grant access during a free trial. **Charge the first USDC or EURC invoice after `trialDays`.** Cancel during the trial collects **$0**.
 
 ## Status
 
@@ -68,7 +68,7 @@ Grant **trial access** when the mandate is active and status is `trialing`. Conv
 1. Engine unit tests for create / mandate-without-charge / charge-after-due / cancel-in-trial
 2. Published npm (`billing-engine@0.3.28`+) pinned on billing-hosting `production`
 3. Hosted API E2E: `trialDays=7` → activate mandate $0 (stay `trialing`) → test clock past `dueAt` → charge → `active`; cancel-in-trial voids invoice; `trialDays=0` still incomplete→paid
-4. Hosted checkout UI E2E (test mode): `Total due today` = `0.00 USDC`, consent `0.00 USDC today`, sandbox CTA **Start trial in test mode**, success **Trial started** / charged today `0.00 USDC`; `/status` returns `checkoutPhase: trial_active` + `trialStarted: true` with no paid invoice
+4. Hosted checkout UI E2E (test mode): `Total due today` = `0.00` of the plan token (`USDC` or `EURC`), consent `0.00` today, sandbox CTA **Start trial in test mode**, success **Trial started** / charged today `0.00`; `/status` returns `checkoutPhase: trial_active` + `trialStarted: true` with no paid invoice. The cited hosted proof used USDC.
 5. Multi-merchant isolation E2E: `sdks/bin/e2e-trials-multi-merchant.py` → `ENTERPRISE_PROVEN_TRIALS_MULTI_MERCHANT_OK` (cross-tenant 404, independent test clocks, A activate/cancel leaves B untouched). See `docs/qa/trials-enterprise.md`.
 
 **Still not proven:** live-mode on-chain trial conversion.

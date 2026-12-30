@@ -5,7 +5,7 @@ Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) 
 
 **USDC or EURC on Base** · secrets server-only.
 
-Source: [`sdks/java`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/java). Package: [`com.autlantic:billing`](https://central.sonatype.com/artifact/com.autlantic/billing) **0.1.2** on Maven Central.
+Source: [`sdks/java`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/java). Package: [`com.autlantic:billing`](https://central.sonatype.com/artifact/com.autlantic/billing) **0.1.2** on Maven Central. `getAccount()` ships in **0.1.3**.
 
 ## Install
 
@@ -56,6 +56,7 @@ Hosted mode only. Pins `Autlantic-Version: 2026-01-01`. Idempotent POSTs and ret
 
 | Method | Description |
 |--------|-------------|
+| `getAccount()` | Merchant KYC status and `maxAmountUsdc` (**0.1.3+**) |
 | `listProducts()` | Catalog |
 | `createSubscription(body)` | Incomplete subscription + checkout URL |
 | `getSubscription(id)` | Fetch |

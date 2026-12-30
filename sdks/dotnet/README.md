@@ -28,7 +28,7 @@ Same Billing API as Node: create subscriptions, one-time payments, and shareable
 dotnet add package Autlantic.Billing --version 0.1.1
 ```
 
-Requires **.NET 8+**. Package: [`Autlantic.Billing`](https://www.nuget.org/packages/Autlantic.Billing) **0.1.1**.
+Requires **.NET 8+**. Package: [`Autlantic.Billing`](https://www.nuget.org/packages/Autlantic.Billing) **0.1.1**. `GetAccount()` ships in **0.1.2**.
 
 ## Quick start
 

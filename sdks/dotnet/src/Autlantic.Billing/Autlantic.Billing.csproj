@@ -8,7 +8,7 @@
     <RootNamespace>Autlantic.Billing</RootNamespace>
     <AssemblyName>Autlantic.Billing</AssemblyName>
     <PackageId>Autlantic.Billing</PackageId>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <Authors>Autlantic Limited</Authors>
     <Company>Autlantic Limited</Company>
     <Description>Official Autlantic Billing server SDK (hosted API + webhook verify)</Description>
@@ -16,7 +16,7 @@
     <PackageProjectUrl>https://docs.autlantic.com/api/dotnet</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Autlantic/payments-sdk</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageTags>autlantic;billing;payments;usdc;webhooks</PackageTags>
+    <PackageTags>autlantic;billing;payments;usdc;eurc;webhooks</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <IsPackable>true</IsPackable>

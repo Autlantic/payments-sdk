@@ -31,6 +31,7 @@ export async function GET() {
           name: catalogDisplayName(product.name, interval, recurringPrices.length > 1),
           description: descriptionFromProduct(product, interval),
           amountUsdc: price.amountUsdc,
+          settlementToken: price.settlementToken === "EURC" ? "EURC" : "USDC",
           interval,
           features: featuresFromProduct(product, interval),
           highlighted: plans.length === 0,

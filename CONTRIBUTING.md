@@ -1,7 +1,7 @@
 # Contributing to Autlantic Payments SDK
 
 Thanks for your interest in contributing. This repository powers the public
-TypeScript packages for Autlantic Billing: recurring USDC subscriptions on Base,
+TypeScript packages for Autlantic Billing: recurring USDC or EURC subscriptions on Base,
 invoices, webhooks, and the in-process sandbox.
 
 By participating, you agree to follow our [Code of Conduct](./CODE_OF_CONDUCT.md).

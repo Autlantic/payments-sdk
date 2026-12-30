@@ -48,6 +48,7 @@ Send `Autlantic-Version: 2026-01-01` (default when omitted). See [API versioning
 
 | Method | Path | Purpose |
 |--------|------|---------|
+| `GET` | `/v1/account` | Merchant KYC status and `maxAmountUsdc` ceiling for this API key |
 | `GET` | `/v1/products` | List catalog products and prices (`?includeInactive=1` optional) |
 | `POST` | `/v1/products` | Create product (optional nested `price`: amountUsdc, interval, trialDays, active) |
 | `PATCH` | `/v1/products/:id` | Update product (name, description, active, metadata) |

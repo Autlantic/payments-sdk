@@ -2,7 +2,7 @@
 
 Ready-to-use React CTA for your product page. Drop it on **Buy** / **Subscribe** to start Autlantic checkout. Chip is always Autlantic indigo (your store theme does not recolor it).
 
-Hosted checkout steps (Connect wallet, Allow USDC, enroll, Send USDC) stay **plain**. Do not put this chip inside the hosted checkout path.
+Hosted checkout steps (Connect wallet, Allow USDC or EURC, enroll, Send USDC or EURC) stay **plain**. Do not put this chip inside the hosted checkout path.
 
 ## Install
 

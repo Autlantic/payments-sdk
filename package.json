@@ -1,7 +1,7 @@
 {
   "name": "autlantic-payments-sdk",
   "private": true,
-  "description": "Autlantic Billing SDK: USDC subscriptions, one-time payments, and payment links on Base",
+  "description": "Autlantic Billing SDK: USDC or EURC subscriptions, one-time payments, and payment links on Base",
   "scripts": {
     "build": "pnpm --filter @autlantic/payments-recurring... run build",
     "test": "pnpm --filter @autlantic/payments-recurring-core --filter @autlantic/chain-evm --filter @autlantic/billing-engine --filter @autlantic/payments-recurring run test",

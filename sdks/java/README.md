@@ -35,7 +35,7 @@ implementation("com.autlantic:billing:0.1.2")
 </dependency>
 ```
 
-Package: [`com.autlantic:billing`](https://central.sonatype.com/artifact/com.autlantic/billing) **0.1.2**. Requires **Java 17+**.
+Package: [`com.autlantic:billing`](https://central.sonatype.com/artifact/com.autlantic/billing) **0.1.2**. Requires **Java 17+**. `getAccount()` ships in **0.1.3**.
 
 ## Quick start
 

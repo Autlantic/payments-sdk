@@ -33,6 +33,7 @@ export async function GET() {
           name: catalogDisplayName(product.name, "once", oncePrices.length > 1),
           description: descriptionFromProduct(product, "once"),
           amountUsdc: price.amountUsdc,
+          settlementToken: price.settlementToken === "EURC" ? "EURC" : "USDC",
           features: featuresFromProduct(product, "once"),
           highlighted: products.length === 0,
         });

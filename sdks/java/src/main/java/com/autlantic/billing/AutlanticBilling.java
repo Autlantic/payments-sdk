@@ -117,6 +117,11 @@ public final class AutlanticBilling {
   }
 
   @SuppressWarnings("unchecked")
+  public Map<String, Object> getAccount() {
+    return request("GET", "/v1/account", null);
+  }
+
+  @SuppressWarnings("unchecked")
   public Map<String, Object> listProducts() {
     return request("GET", "/v1/products", null);
   }

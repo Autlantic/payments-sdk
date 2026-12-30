@@ -18,7 +18,7 @@ export type OneTimePayment = {
   chainId: UsdcPassPaymentIntent["chainId"];
   usdcAddress: string;
   status: "open" | "paid";
-  /** Wallet calldata for a real USDC transfer (hosted / live). */
+  /** Wallet calldata for a real USDC or EURC transfer (hosted / live). */
   transferCalldata: string;
   createdAt: string;
   paidAt?: string;

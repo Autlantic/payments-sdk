@@ -1,7 +1,7 @@
 "use client";
 
 import { ModeBadge } from "@/components/mode-badge";
-import { formatUsdc } from "@/lib/catalog";
+import { formatUsdc, settlementTokenOf } from "@/lib/catalog";
 import { PAYMENT_LINK_PRESETS } from "@/lib/store-types";
 import Link from "next/link";
 import QRCode from "qrcode";
@@ -11,6 +11,7 @@ type LinkRow = {
   id: string;
   status: string;
   amountUsdc: number;
+  settlementToken?: string | null;
   description?: string | null;
   maxUses?: number | null;
   useCount?: number;
@@ -32,6 +33,7 @@ type CatalogPrice = {
   priceId?: string;
   name: string;
   amountUsdc: number;
+  settlementToken?: string | null;
   description?: string;
 };
 
@@ -228,7 +230,7 @@ export function PaymentLinksClient({ initialPreset }: { initialPreset?: string }
         <p className="hero__eyebrow">Payment links</p>
         <h1>Share a link. Scan to pay.</h1>
         <p>
-          Fixed-amount USDC URLs for invoices and in-person QR. Uses SDK{" "}
+          Fixed-amount USDC or EURC URLs for invoices and in-person QR. Uses SDK{" "}
           <code>createPaymentLink</code>, <code>listPaymentLinks</code>, and{" "}
           <code>disablePaymentLink</code>. Hosted checkout is{" "}
           <code>/checkout/link/:id</code>.
@@ -253,7 +255,8 @@ export function PaymentLinksClient({ initialPreset }: { initialPreset?: string }
             >
               {catalogPrices.map((p) => (
                 <option key={p.id} value={p.priceId ?? p.id}>
-                  {p.name} · ${formatUsdc(p.amountUsdc)} USDC
+                  {p.name} · ${formatUsdc(p.amountUsdc)}{" "}
+                  {p.settlementToken ? settlementTokenOf(p.settlementToken) : "USDC or EURC"}
                 </option>
               ))}
             </select>
@@ -280,7 +283,7 @@ export function PaymentLinksClient({ initialPreset }: { initialPreset?: string }
                 <p className="interval">{preset.description}</p>
                 <p className="price">
                   ${formatUsdc(preset.amountUsdc)}
-                  <span className="interval"> USDC once</span>
+                  <span className="interval"> USDC or EURC once</span>
                 </p>
               </button>
             );
@@ -298,7 +301,7 @@ export function PaymentLinksClient({ initialPreset }: { initialPreset?: string }
               : "Pick a preset or catalog price."}
         </p>
         <div className="field">
-          <label htmlFor="custom-amount">Custom amount (USDC, optional)</label>
+          <label htmlFor="custom-amount">Custom amount (USDC or EURC, optional)</label>
           <input
             id="custom-amount"
             inputMode="decimal"
@@ -348,7 +351,8 @@ export function PaymentLinksClient({ initialPreset }: { initialPreset?: string }
           <div>
             <h2>
               {created.paymentLink.description || "Payment link"} · $
-              {formatUsdc(created.paymentLink.amountUsdc)} USDC
+              {formatUsdc(created.paymentLink.amountUsdc)}{" "}
+              {settlementTokenOf(created.paymentLink.settlementToken)}
             </h2>
             <p className="hint">
               Status {created.paymentLink.status}
@@ -427,7 +431,9 @@ export function PaymentLinksClient({ initialPreset }: { initialPreset?: string }
               {links.map((link) => (
                 <tr key={link.id}>
                   <td>{link.status}</td>
-                  <td>${formatUsdc(link.amountUsdc)} USDC</td>
+                  <td>
+                    ${formatUsdc(link.amountUsdc)} {settlementTokenOf(link.settlementToken)}
+                  </td>
                   <td>
                     {link.useCount ?? 0}
                     {link.maxUses != null ? ` / ${link.maxUses}` : " / ∞"}

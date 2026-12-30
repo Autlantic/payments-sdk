@@ -1,6 +1,6 @@
 "use client";
 
-import { formatUsdc } from "@/lib/catalog";
+import { formatUsdc, settlementTokenOf } from "@/lib/catalog";
 import type { StorePlan } from "@/lib/plans";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -9,7 +9,13 @@ type SubscribeResult = {
   mode: "sandbox" | "hosted";
   plan: StorePlan;
   subscription: { id: string; status: string };
-  invoice?: { id: string; status: string; amountUsdc: number; txHash?: string | null };
+  invoice?: {
+    id: string;
+    status: string;
+    amountUsdc: number;
+    settlementToken?: string | null;
+    txHash?: string | null;
+  };
   checkoutUrl?: string;
   error?: string;
 };
@@ -96,7 +102,7 @@ export function StoreHome({ focusPlanId }: { focusPlanId?: string }) {
           {mode === "sandbox" ? "Sandbox mode" : "Hosted API mode"}
         </span>
         <p className="hero__eyebrow">Recurring</p>
-        <h1>Ship USDC memberships</h1>
+        <h1>Ship USDC or EURC memberships</h1>
         <p>
           {mode === "sandbox" ? (
             <>
@@ -148,7 +154,12 @@ export function StoreHome({ focusPlanId }: { focusPlanId?: string }) {
               {plan.description ? <p className="interval">{plan.description}</p> : null}
               <p className="price">
                 ${formatUsdc(plan.amountUsdc)}
-                <span className="interval"> USDC / {plan.interval}</span>
+                <span className="interval">
+                  {" "}
+                  {plan.settlementToken
+                    ? `${settlementTokenOf(plan.settlementToken)} / ${plan.interval}`
+                    : `USDC or EURC / ${plan.interval}`}
+                </span>
               </p>
               {plan.features.length > 0 ? (
                 <ul>
@@ -193,7 +204,8 @@ export function StoreHome({ focusPlanId }: { focusPlanId?: string }) {
             </div>
             {result.invoice ? (
               <div style={{ marginTop: 8 }}>
-                Invoice {result.invoice.status} · ${formatUsdc(result.invoice.amountUsdc)} USDC
+                Invoice {result.invoice.status} · ${formatUsdc(result.invoice.amountUsdc)}{" "}
+                {settlementTokenOf(result.invoice.settlementToken)}
                 {result.invoice.txHash ? (
                   <div className="mono" style={{ marginTop: 4 }}>
                     tx {result.invoice.txHash}

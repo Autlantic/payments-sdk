@@ -1,6 +1,6 @@
 "use client";
 
-import { formatUsdc } from "@/lib/catalog";
+import { formatUsdc, settlementTokenOf } from "@/lib/catalog";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -10,6 +10,7 @@ type LinkPayload = {
     id: string;
     status: string;
     amountUsdc: number;
+    settlementToken?: "USDC" | "EURC" | string | null;
     description?: string | null;
   };
   url: string;
@@ -28,6 +29,7 @@ export function PayLinkClient({ linkId }: { linkId: string }) {
   const [payment, setPayment] = useState<Payment | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const token = settlementTokenOf(data?.paymentLink.settlementToken);
 
   useEffect(() => {
     void fetch(`/api/payment-links/${encodeURIComponent(linkId)}`)
@@ -72,7 +74,7 @@ export function PayLinkClient({ linkId }: { linkId: string }) {
     <>
       <section className="hero">
         <p className="hero__eyebrow">Payer page</p>
-        <h1>Pay with USDC</h1>
+        <h1>Pay with USDC or EURC</h1>
         <p>
           This is the page a customer opens from your shared URL or QR. In hosted mode Autlantic
           serves <code>/checkout/link/:id</code>.
@@ -93,14 +95,14 @@ export function PayLinkClient({ linkId }: { linkId: string }) {
           <h2>{data.paymentLink.description || "Payment request"}</h2>
           <p className="price" style={{ marginTop: 12 }}>
             ${formatUsdc(data.paymentLink.amountUsdc)}
-            <span className="interval"> USDC</span>
+            <span className="interval"> {token}</span>
           </p>
           <p className="hint">Status {data.paymentLink.status}</p>
           <p className="mono">{data.paymentLink.id}</p>
           <div className="btn-row">
             {data.mode === "sandbox" ? (
               <button className="btn" type="button" disabled={busy} onClick={() => void paySandbox()}>
-                {busy ? "Paying…" : "Simulate USDC payment (sandbox)"}
+                {busy ? "Paying…" : `Simulate ${token} payment (sandbox)`}
               </button>
             ) : (
               <button className="btn" type="button" disabled={busy} onClick={() => void openHosted()}>
@@ -113,7 +115,7 @@ export function PayLinkClient({ linkId }: { linkId: string }) {
           </div>
           {payment ? (
             <div className="success">
-              <strong>Paid · ${formatUsdc(payment.amountUsdc)} USDC</strong>
+              <strong>Paid · ${formatUsdc(payment.amountUsdc)} {token}</strong>
               <div className="mono" style={{ marginTop: 8 }}>
                 {payment.id}
               </div>

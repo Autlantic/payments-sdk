@@ -28,7 +28,7 @@ Same Billing API as Node: create subscriptions, one-time payments, and shareable
 pip install autlantic-billing
 ```
 
-Requires **Python 3.10+**. Local editable: `pip install -e ".[dev]"` from this folder.
+Requires **Python 3.10+**. Local editable: `pip install -e ".[dev]"` from this folder. `get_account()` ships in **0.1.2**.
 
 ## Quick start
 
@@ -39,11 +39,13 @@ billing = AutlanticBilling.from_env()  # AUTLANTIC_BILLING_API_KEY required
 
 link = billing.create_payment_link({
     "amountUsdc": 42,
+    "settlementToken": "EURC",  # optional; omitted defaults to USDC
     "merchantRefPrefix": "invoice",
     "description": "Consulting",
     "successUrl": "myapp://billing/success",
     "cancelUrl": "myapp://billing/cancel",
 })
+account = billing.get_account()  # 0.1.2+: KYC status and maxAmountUsdc
 # Share link["url"] or open it with a mobile Checkout SDK
 ```
 

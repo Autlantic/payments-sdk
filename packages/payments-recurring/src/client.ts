@@ -212,7 +212,7 @@ export class AutlanticBilling {
   }
 
   /**
-   * Create a one-time USDC payment.
+   * Create a one-time USDC or EURC payment.
    * Hosted mode returns `checkoutUrl` for `/checkout/pay/:id`.
    */
   async createPayment(
@@ -412,7 +412,7 @@ export class AutlanticBilling {
     });
   }
 
-  /** Merchant KYC status and USDC ceiling for this API key (hosted API). */
+  /** Merchant KYC status and USDC or EURC ceiling for this API key (hosted API). */
   async getAccount(): Promise<{
     merchantId: string;
     mode: "test" | "live";

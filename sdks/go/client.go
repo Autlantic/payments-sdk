@@ -72,6 +72,10 @@ func New(apiKey, apiBaseURL, merchantID string) (*Client, error) {
 	}, nil
 }
 
+func (c *Client) GetAccount() (map[string]any, error) {
+	return c.request("GET", "/v1/account", nil, false)
+}
+
 func (c *Client) ListProducts() (map[string]any, error) {
 	return c.request("GET", "/v1/products", nil, false)
 }

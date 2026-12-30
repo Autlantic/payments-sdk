@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: Autlantic Billing API
   version: "2026-01-01"
-  summary: USDC subscriptions, one-time payments, and payment links on Base
+  summary: USDC or EURC subscriptions, one-time payments, and payment links on Base
   description: |
     Hosted Billing API for Autlantic Payments.
 
@@ -45,7 +45,7 @@ paths:
       tags: [Account]
       summary: Merchant account limits
       operationId: getAccount
-      description: KYC status and USDC ceiling for the authenticated merchant. Unapproved merchants use the default 500 USDC max; approved merchants use the KYC ceiling (50000 unless overridden).
+      description: KYC status and USDC or EURC ceiling for the authenticated merchant. Unapproved merchants use the default 500 max; approved merchants use the KYC ceiling (50000 unless overridden). The same numeric ceiling applies to EURC amounts.
       responses:
         "200":
           description: Account limits for this API key

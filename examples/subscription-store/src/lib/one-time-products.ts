@@ -3,6 +3,7 @@ export type OneTimeProduct = {
   name: string;
   description: string;
   amountUsdc: number;
+  settlementToken?: "USDC" | "EURC";
   features: string[];
   highlighted?: boolean;
   storeTypeId?: string;
@@ -32,7 +33,7 @@ export const ONE_TIME_PRODUCTS: OneTimeProduct[] = [
     description: "24-hour access for a coworking or product trial.",
     amountUsdc: 5,
     storeTypeId: "event",
-    features: ["Instant unlock", "No mandate", "Single USDC transfer"],
+    features: ["Instant unlock", "No mandate", "Single USDC or EURC transfer"],
   },
   {
     id: "pass_credit_pack",

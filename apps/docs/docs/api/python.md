@@ -9,7 +9,7 @@ Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) 
 pip install autlantic-billing
 ```
 
-PyPI: [autlantic-billing](https://pypi.org/project/autlantic-billing/) **0.1.1** · source: `sdks/python` in [payments-sdk](https://github.com/Autlantic/payments-sdk)
+PyPI: [autlantic-billing](https://pypi.org/project/autlantic-billing/) **0.1.1** · source: `sdks/python` in [payments-sdk](https://github.com/Autlantic/payments-sdk). `get_account()` ships in **0.1.2**.
 
 ## Quick start
 
@@ -43,6 +43,7 @@ Hosted mode only (no in-process sandbox). Pins `Autlantic-Version: 2026-01-01`. 
 
 | Method | Description |
 |--------|-------------|
+| `get_account()` | Merchant KYC status and `maxAmountUsdc` (**0.1.2+**) |
 | `list_products()` | Catalog products and prices |
 | `create_subscription(body)` | Incomplete subscription + `checkoutUrl` |
 | `get_subscription(id)` | Fetch subscription |

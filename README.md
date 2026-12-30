@@ -22,7 +22,7 @@
 
 Autlantic Billing is the same engine that powers [Autlantic](https://autlantic.com) creator memberships:
 
-- Recurring **USDC** charges, **one-time** transfers, and shareable **payment links** on **Base**
+- Recurring **USDC or EURC** charges, **one-time** transfers, and shareable **payment links** on **Base**
 - Direct settlement to the merchant `payoutAddressEvm` (Autlantic does not custody subscription revenue)
 - Relayers sponsor gas and submit transactions; they do not hold member balances
 - [Non-custodial overview](https://autlantic.com/non-custodial) · [Security](https://autlantic.com/security)
@@ -75,7 +75,7 @@ Full guides: [docs.autlantic.com](https://docs.autlantic.com)
 |---------|-------------|
 | [`@autlantic/payments-recurring`](./packages/payments-recurring) | Merchant client: subscriptions, one-time payments, payment links, webhooks |
 | [`@autlantic/payments-recurring-core`](./packages/payments-recurring-core) | Shared types, intervals, retry policy |
-| [`@autlantic/chain-evm`](./packages/chain-evm) | Base + USDC + vault helpers |
+| [`@autlantic/chain-evm`](./packages/chain-evm) | Base + USDC/EURC + vault helpers |
 | [`@autlantic/billing-engine`](./packages/billing-engine) | Subscription, invoice, and payment-link engine |
 
 Most integrators only need `@autlantic/payments-recurring`.

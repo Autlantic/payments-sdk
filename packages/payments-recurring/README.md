@@ -18,7 +18,7 @@
 
 ---
 
-USDC settles to your merchant `payoutAddressEvm`. Autlantic does not custody subscription revenue. Relayers sponsor gas and submit transactions; they do not hold member balances.
+USDC or EURC settles to your merchant `payoutAddressEvm`. Autlantic does not custody subscription revenue. Relayers sponsor gas and submit transactions; they do not hold member balances.
 
 - Docs: https://docs.autlantic.com  
 - About: https://autlantic.com/about  
@@ -77,6 +77,7 @@ const { paymentLink, url } = await billing.createPaymentLink({
   merchantRefPrefix: "invoice",
   payoutAddressEvm: "0xYourMerchantWallet…",
   amountUsdc: 42,
+  settlementToken: "EURC", // optional; omitted defaults to USDC
   description: "Consulting",
 });
 // url → /checkout/link/:id

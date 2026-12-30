@@ -18,7 +18,7 @@ const display = Instrument_Sans({
 export const metadata: Metadata = {
   title: "Acme Store · Autlantic Billing examples",
   description:
-    "Example merchant patterns for recurring, one-time, and payment-link USDC on Base.",
+    "Example merchant patterns for recurring, one-time, and payment-link USDC or EURC on Base.",
 };
 
 const NAV_LINKS = [

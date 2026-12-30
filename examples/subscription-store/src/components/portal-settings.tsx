@@ -190,7 +190,7 @@ export function PortalSettings() {
             </tr>
             <tr>
               <td>Payout address</td>
-              <td>Portal → Settings → Billing → Base USDC payout</td>
+              <td>Portal → Settings → Billing → Base USDC or EURC payout</td>
             </tr>
             <tr>
               <td>Webhook secret</td>

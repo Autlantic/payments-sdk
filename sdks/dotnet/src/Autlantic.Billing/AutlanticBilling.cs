@@ -116,6 +116,12 @@ public sealed class AutlanticBilling : IDisposable
         return key.Contains("_live_", StringComparison.Ordinal) ? "live" : "test";
     }
 
+    public Task<JsonObject> GetAccountAsync(CancellationToken cancellationToken = default)
+        => RequestAsync("GET", "/v1/account", null, cancellationToken);
+
+    public JsonObject GetAccount()
+        => GetAccountAsync().GetAwaiter().GetResult();
+
     public Task<JsonObject> ListProductsAsync(CancellationToken cancellationToken = default)
         => RequestAsync("GET", "/v1/products", null, cancellationToken);
 

@@ -1,6 +1,6 @@
 # @autlantic/billing-engine
 
-Subscription, invoice, and payment-link engine for Autlantic USDC billing on Base.
+Subscription, invoice, and payment-link engine for Autlantic USDC or EURC billing on Base.
 
 Also exports workspace-band helpers, plan-change proration (`previewPlanChangeProration` / `changeSubscriptionPlan`), and usage metering (`createUsageRecord` / `aggregateUsageIntoInvoice`). See the [changelog](https://docs.autlantic.com/resources/changelog) for **0.3.14**.
 

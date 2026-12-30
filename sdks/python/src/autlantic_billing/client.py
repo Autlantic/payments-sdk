@@ -78,6 +78,10 @@ class AutlanticBilling:
             merchant_id=(e.get("AUTLANTIC_BILLING_MERCHANT_ID") or None),
         )
 
+    def get_account(self) -> dict[str, Any]:
+        """Merchant KYC status and maxAmountUsdc ceiling for this API key."""
+        return self._request("GET", "/v1/account")
+
     def list_products(self) -> dict[str, Any]:
         return self._request("GET", "/v1/products")
 

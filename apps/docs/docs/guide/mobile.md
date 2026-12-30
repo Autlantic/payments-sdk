@@ -1,6 +1,6 @@
 # Mobile apps
 
-Integrate Autlantic Billing into an iOS or Android app the same way Stripe Checkout works: **your backend** creates a session with a secret API key; **the app** opens the returned hosted checkout URL; **webhooks** unlock access.
+Integrate Autlantic Billing into an iOS or Android app the same way Stripe Checkout works: **your backend** creates a USDC or EURC session with a secret API key; **the app** opens the returned hosted checkout URL; **webhooks** unlock access.
 
 Do not put `abk_test_*` / `abk_live_*` or webhook secrets in the mobile binary.
 

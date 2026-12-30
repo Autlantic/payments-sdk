@@ -1,6 +1,6 @@
 "use client";
 
-import { formatUsdc } from "@/lib/catalog";
+import { formatUsdc, settlementTokenOf } from "@/lib/catalog";
 import type { OneTimeProduct } from "@/lib/one-time-products";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -11,6 +11,7 @@ type Payment = {
   id: string;
   productName?: string;
   amountUsdc: number;
+  settlementToken?: string | null;
   status: "open" | "paid" | "canceled";
   customerWallet?: string | null;
   payoutAddress?: string;
@@ -185,7 +186,12 @@ export function OneTimeCheckout({ focusProductId }: { focusProductId?: string })
               {product.description ? <p className="interval">{product.description}</p> : null}
               <p className="price">
                 ${formatUsdc(product.amountUsdc)}
-                <span className="interval"> USDC once</span>
+                <span className="interval">
+                  {" "}
+                  {product.settlementToken
+                    ? `${settlementTokenOf(product.settlementToken)} once`
+                    : "USDC or EURC once"}
+                </span>
               </p>
               {product.features.length > 0 ? (
                 <ul>
@@ -223,7 +229,7 @@ export function OneTimeCheckout({ focusProductId }: { focusProductId?: string })
         <div className="panel">
           <h2>
             {payment.productName ?? "Payment"} · {payment.status} · $
-            {formatUsdc(payment.amountUsdc)} USDC
+            {formatUsdc(payment.amountUsdc)} {settlementTokenOf(payment.settlementToken)}
           </h2>
           <p className="mono">{payment.id}</p>
           {payout ? (

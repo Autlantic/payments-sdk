@@ -3,6 +3,7 @@ export type StorePlan = {
   name: string;
   description: string;
   amountUsdc: number;
+  settlementToken?: "USDC" | "EURC";
   interval: "month" | "year";
   features: string[];
   highlighted?: boolean;

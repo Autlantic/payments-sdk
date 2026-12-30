@@ -5,7 +5,7 @@ Part of the [Autlantic Payments SDK](https://github.com/Autlantic/payments-sdk) 
 
 **USDC or EURC on Base** · secrets server-only.
 
-Source: [`sdks/dotnet`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/dotnet). Package: [`Autlantic.Billing`](https://www.nuget.org/packages/Autlantic.Billing) **0.1.1** on NuGet.
+Source: [`sdks/dotnet`](https://github.com/Autlantic/payments-sdk/tree/main/sdks/dotnet). Package: [`Autlantic.Billing`](https://www.nuget.org/packages/Autlantic.Billing) **0.1.1** on NuGet. `GetAccount()` ships in **0.1.2**.
 
 ## Install
 
@@ -48,6 +48,7 @@ Hosted mode only. Pins `Autlantic-Version: 2026-01-01`. Idempotent POSTs and ret
 
 | Method | Description |
 |--------|-------------|
+| `GetAccount()` | Merchant KYC status and `maxAmountUsdc` (**0.1.2+**) |
 | `ListProducts()` | Catalog |
 | `CreateSubscription(body)` | Incomplete subscription + checkout URL |
 | `GetSubscription(id)` | Fetch |
